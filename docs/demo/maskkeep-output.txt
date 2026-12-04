@@ -1,0 +1,9 @@
+# All values are fake or public documentation/test values.
+تذكرة دعم تجريبية / Fictional support ticket
+الرقم القومي [REDACTED_EG_NID_01]
+رقم الهوية / iqama [REDACTED_SA_ID_01]
+IBAN [REDACTED_IBAN_01]
+Test card [REDACTED_CARD_01]
+Paymob key [REDACTED_SECRET_01]
+Email [REDACTED_EMAIL_01]
+هاتف / mobile [REDACTED_PHONE_01]

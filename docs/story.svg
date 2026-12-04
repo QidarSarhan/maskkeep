@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 670" width="1280" height="670" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">MaskKeep: from problem to value</title>
+<desc id="d">When an agent reads a support export or log containing sensitive values, those values enter its context before you can remove them. Local masking libraries cover generic PII, but regional formats and the instruction to mask before reading need explicit attention. MaskKeep gives your agent 1 standard-library script with 7 detector types and 0 runtime dependencies to mask supported values before reading a local file.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1280" height="670" fill="#ffffff"/>
+<text x="60" y="84" font-size="48" font-weight="800" fill="#0f172a" text-anchor="start">MaskKeep</text>
+<text x="60" y="124" font-size="22" font-weight="400" fill="#475569" text-anchor="start">Mask known sensitive value types before agents read them</text>
+<rect x="60" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="60" y="160" width="275" height="8" rx="4" fill="#b91c1c"/>
+<text x="82" y="206" font-size="24" font-weight="800" fill="#b91c1c" text-anchor="start">1. The problem</text>
+<text x="82" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">When an agent reads a</text>
+<text x="82" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">support export or log</text>
+<text x="82" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">containing sensitive</text>
+<text x="82" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">values, those values</text>
+<text x="82" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">enter its context before</text>
+<text x="82" y="367" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">you can remove them.</text>
+<rect x="355" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="355" y="160" width="275" height="8" rx="4" fill="#b45309"/>
+<text x="377" y="206" font-size="24" font-weight="800" fill="#b45309" text-anchor="start">2. The gap</text>
+<text x="377" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">Local masking libraries</text>
+<text x="377" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">cover generic PII, but</text>
+<text x="377" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">regional formats and the</text>
+<text x="377" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">instruction to mask</text>
+<text x="377" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">before reading need</text>
+<text x="377" y="367" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">explicit attention.</text>
+<rect x="650" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="650" y="160" width="275" height="8" rx="4" fill="#1d4ed8"/>
+<text x="672" y="206" font-size="24" font-weight="800" fill="#1d4ed8" text-anchor="start">3. The solution</text>
+<text x="672" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">MaskKeep gives your</text>
+<text x="672" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">agent 1 standard-library</text>
+<text x="672" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">script with 7 detector</text>
+<text x="672" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">types and 0 runtime</text>
+<text x="672" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">dependencies to mask</text>
+<text x="672" y="367" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">supported values before</text>
+<text x="672" y="392" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start">reading a local file.</text>
+<rect x="945" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="945" y="160" width="275" height="8" rx="4" fill="#0b6e4f"/>
+<text x="967" y="206" font-size="24" font-weight="800" fill="#0b6e4f" text-anchor="start">4. The value</text>
+<text x="967" y="244" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start">Regional formats included</text>
+<text x="967" y="269" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">Egyptian and Saudi IDs,</text>
+<text x="967" y="289" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">Middle East IBANs, Paymob</text>
+<text x="967" y="310" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">keys and Arabic-Indic digits</text>
+<text x="967" y="330" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">have explicit rules.</text>
+<text x="967" y="364" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start">Useful text stays</text>
+<text x="967" y="387" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start">readable</text>
+<text x="967" y="412" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">Stable tokens replace</text>
+<text x="967" y="432" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">matched values while</text>
+<text x="967" y="453" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">surrounding text stays</text>
+<text x="967" y="473" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">available for analysis.</text>
+<text x="967" y="507" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start">Limits stay visible</text>
+<text x="967" y="532" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">Skipped low-confidence</text>
+<text x="967" y="552" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">findings are counted, and</text>
+<text x="967" y="573" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">restoring values is a step</text>
+<text x="967" y="593" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">for the human, from an</text>
+<text x="967" y="613" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">optional map kept outside</text>
+<text x="967" y="634" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">agent access.</text>
+<rect x="60" y="566" width="1160" height="72" rx="14" fill="#0f172a" stroke="#0f172a" stroke-width="0"/>
+<text x="90" y="610" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">Mask the supported values before asking the agent to read.</text>
+</svg>

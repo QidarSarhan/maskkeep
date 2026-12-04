@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 670" width="1280" height="670" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">MaskKeep: من المشكلة إلى القيمة</title>
+<desc id="d">إذا قرأ الوكيل سجلًا أو ملفًا مُصدَّرًا من تذاكر الدعم وفيه قيم حساسة، فستدخل هذه القيم في سياقه قبل أن تتمكن من إزالتها. تتعامل مكتبات التنقيح المحلية مع الأنواع الشائعة من البيانات الشخصية، وتحتاج الصيغ الإقليمية وتعليمات التنقيح قبل القراءة إلى عناية خاصة. يوفر MaskKeep لوكيلك سكربتًا واحدًا (1) يعتمد على مكتبة Python القياسية، ويستخدم 7 أنواع من الكواشف لتنقيح القيم المدعومة قبل قراءة ملف محلي. عدد تبعيات التشغيل الإضافية 0.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1280" height="670" fill="#ffffff"/>
+<text x="1220" y="84" font-size="48" font-weight="800" fill="#0f172a" text-anchor="start" direction="rtl">MaskKeep</text>
+<text x="1220" y="124" font-size="22" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">Mask known sensitive value types before agents read them</text>
+<rect x="60" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="60" y="160" width="275" height="8" rx="4" fill="#0b6e4f"/>
+<text x="313" y="206" font-size="24" font-weight="800" fill="#0b6e4f" text-anchor="start" direction="rtl">القيمة .4</text>
+<text x="313" y="244" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start" direction="rtl">صيغ إقليمية مدعومة</text>
+<text x="313" y="269" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">توجد قواعد محددة لأرقام الهوية</text>
+<text x="313" y="289" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">المصرية والسعودية، وأرقام IBAN</text>
+<text x="313" y="310" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">في الشرق الأوسط، ومفاتيح</text>
+<text x="313" y="330" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">Paymob، والأرقام العربية</text>
+<text x="313" y="350" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">الهندية.</text>
+<text x="313" y="384" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start" direction="rtl">يبقى النص مفيدًا للقراءة</text>
+<text x="313" y="409" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">تحل رموز ثابتة محل القيم التي</text>
+<text x="313" y="430" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">تطابق القواعد، ويظل النص</text>
+<text x="313" y="450" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">المحيط بها متاحًا للتحليل.</text>
+<text x="313" y="484" font-size="17" font-weight="700" fill="#0b6e4f" text-anchor="start" direction="rtl">الحدود واضحة</text>
+<text x="313" y="509" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">تحصي الأداة المطابقات التي</text>
+<text x="313" y="530" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">تتركها دون تنقيح بسبب انخفاض</text>
+<text x="313" y="550" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">الثقة. واستعادة القيم خطوة</text>
+<text x="313" y="570" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">يتولاها المستخدم البشري</text>
+<text x="313" y="590" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">باستخدام ملف ربط اختياري يُحفظ</text>
+<text x="313" y="611" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" direction="rtl">بعيدًا عن متناول الوكيل.</text>
+<rect x="355" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="355" y="160" width="275" height="8" rx="4" fill="#1d4ed8"/>
+<text x="608" y="206" font-size="24" font-weight="800" fill="#1d4ed8" text-anchor="start" direction="rtl">الحل .3</text>
+<text x="608" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">يوفر MaskKeep لوكيلك</text>
+<text x="608" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">سكربتًا واحدًا (1) يعتمد</text>
+<text x="608" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">على مكتبة Python القياسية،</text>
+<text x="608" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">ويستخدم 7 أنواع من الكواشف</text>
+<text x="608" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">لتنقيح القيم المدعومة قبل</text>
+<text x="608" y="367" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">قراءة ملف محلي. عدد تبعيات</text>
+<text x="608" y="392" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">التشغيل الإضافية 0.</text>
+<rect x="650" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="650" y="160" width="275" height="8" rx="4" fill="#b45309"/>
+<text x="903" y="206" font-size="24" font-weight="800" fill="#b45309" text-anchor="start" direction="rtl">الفجوة .2</text>
+<text x="903" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">تتعامل مكتبات التنقيح</text>
+<text x="903" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">المحلية مع الأنواع الشائعة</text>
+<text x="903" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">من البيانات الشخصية،</text>
+<text x="903" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">وتحتاج الصيغ الإقليمية</text>
+<text x="903" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">وتعليمات التنقيح قبل</text>
+<text x="903" y="367" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">القراءة إلى عناية خاصة.</text>
+<rect x="945" y="160" width="275" height="380" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="945" y="160" width="275" height="8" rx="4" fill="#b91c1c"/>
+<text x="1198" y="206" font-size="24" font-weight="800" fill="#b91c1c" text-anchor="start" direction="rtl">المشكلة .1</text>
+<text x="1198" y="244" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">إذا قرأ الوكيل سجلًا أو</text>
+<text x="1198" y="269" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">ملفًا مُصدَّرًا من تذاكر</text>
+<text x="1198" y="293" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">الدعم وفيه قيم حساسة،</text>
+<text x="1198" y="318" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">فستدخل هذه القيم في سياقه</text>
+<text x="1198" y="343" font-size="17" font-weight="400" fill="#0f172a" text-anchor="start" direction="rtl">قبل أن تتمكن من إزالتها.</text>
+<rect x="60" y="566" width="1160" height="72" rx="14" fill="#0f172a" stroke="#0f172a" stroke-width="0"/>
+<text x="1190" y="610" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start" direction="rtl">نقّح القيم المدعومة قبل أن تطلب من الوكيل قراءة الملف.</text>
+</svg>

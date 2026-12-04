@@ -1,0 +1,9 @@
+# All values are fake or public documentation/test values.
+تذكرة دعم تجريبية / Fictional support ticket
+الرقم القومي 30001010100000
+رقم الهوية / iqama 2000000006
+IBAN SA0380000000608010167519
+Test card 4111111111111111
+Paymob key egy_sk_test_FAKEFAKEFAKEFAKE1234
+Email fictional.customer@example.com
+هاتف / mobile 010 0000 0000

@@ -1,0 +1,14 @@
+{
+  "name": "maskkeep",
+  "description": "MaskKeep: Mask known sensitive value types before agents read them",
+  "owner": {
+    "name": "Qidar Sarhan"
+  },
+  "plugins": [
+    {
+      "name": "maskkeep",
+      "source": "./",
+      "description": "Mask known sensitive value types before agents read them"
+    }
+  ]
+}

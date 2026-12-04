@@ -1,0 +1,115 @@
+{
+  "name": "maskkeep",
+  "display_name": "MaskKeep",
+  "short_description": "Mask known sensitive value types before agents read them",
+  "default_prompt": "Use $maskkeep to mask supported sensitive values in this local file before reading it; report skipped findings and coverage limits.",
+  "allow_implicit_invocation": true,
+  "keywords": [
+    "masking",
+    "pii",
+    "mena",
+    "iban",
+    "api-keys",
+    "arabic",
+    "offline",
+    "agent-workflow"
+  ],
+  "repo": "QidarSarhan/maskkeep",
+  "facts": {
+    "scripts": {
+      "value": 1,
+      "label": "standard-library script"
+    },
+    "detectors": {
+      "value": 7,
+      "label": "detector types"
+    },
+    "dependencies": {
+      "value": 0,
+      "label": "runtime dependencies"
+    }
+  },
+  "pipeline": [
+    {
+      "title": "Keep the original unread",
+      "detail": "Pass the local file path to the script before the agent reads its contents."
+    },
+    {
+      "title": "Match known formats",
+      "detail": "Check supported IDs, IBANs, cards, keys, emails and phones, including Arabic-Indic digits."
+    },
+    {
+      "title": "Write a masked copy",
+      "detail": "Replace selected matches with stable tokens; save a restore map only when requested."
+    },
+    {
+      "title": "Read and report",
+      "detail": "Read only the masked copy and report masked types and skipped low-confidence findings."
+    }
+  ],
+  "limits": [
+    "Rules miss names, addresses, free text, images, password assignments, opaque Bearer tokens, unprefixed AWS secret keys, some email/phone formats, and zero-width, tab, line-break or mixed group separators. Meeza/mada-specific coverage is unverified. Egyptian IDs have no public checksum; the heuristic 4-4-4-2 form can flag plausible ordinary 14-digit numbers and make guard block a file; Saudi Luhn is an unofficial heuristic. Low-confidence findings are skipped by default and unknown formats can be missed.",
+    "Mask before reading is an instruction; chat data is already exposed. Guard checks medium/high findings only and reports clean for context-free Saudi IDs. The optional Claude Code Read hook wrapper maps findings/errors to exit 2; exit 1 alone does not block. Wrapper tests are supplied but unrun; live integration is untested.",
+    "The optional restore map contains original values in plaintext and belongs outside the project and the agent's reach.",
+    "No privacy or compliance guarantee; a clean scan is not proof of safety. Tests covered five Python versions on Linux, not Python 3.10, Windows or macOS; precision/recall is unmeasured, and an earlier single-machine measurement taken before the bounded-window fix found repeated unterminated PEM input slow. An unrelated PyPI package has similar reversible-masking functionality; availability of the MaskKeep name is unverified."
+  ],
+  "evidence": {
+    "input_contract": {
+      "max_input_bytes": 5242880,
+      "detail": "The documented 5 MB cap is 5 * 1024 * 1024 bytes of UTF-8 input. INPUT '-' reads stdin. Success exits 0, scan --fail-on-find exits 1 for findings at the selected minimum confidence, guard exits 1 for medium/high findings, and usage/input errors exit 2.",
+      "sources": [
+        "skills/maskkeep/scripts/maskkeep.py",
+        "skills/maskkeep/references/limits.md",
+        "tests/test_maskkeep.py"
+      ]
+    },
+    "reported_test_scope": {
+      "detail": "The existing limits reference reports tests ran on Linux with Python 3.8, 3.9, 3.11, 3.12 and 3.13. Python 3.10, Windows and macOS were not run. This records the reference's historical scope, without asserting a new test run.",
+      "sources": ["skills/maskkeep/references/limits.md"]
+    }
+  },
+  "story": {
+    "problem": "When an agent reads a support export or log containing sensitive values, those values enter its context before you can remove them.",
+    "gap": "Local masking libraries cover generic PII, but regional formats and the instruction to mask before reading need explicit attention.",
+    "solution": "MaskKeep gives your agent 1 standard-library script with 7 detector types and 0 runtime dependencies to mask supported values before reading a local file.",
+    "value": [
+      {
+        "title": "Regional formats included",
+        "detail": "Egyptian and Saudi IDs, Middle East IBANs, Paymob keys and Arabic-Indic digits have explicit rules."
+      },
+      {
+        "title": "Useful text stays readable",
+        "detail": "Stable tokens replace matched values while surrounding text stays available for analysis."
+      },
+      {
+        "title": "Limits stay visible",
+        "detail": "Skipped low-confidence findings are counted, and restoring values is a step for the human, from an optional map kept outside agent access."
+      }
+    ],
+    "motivation": "Mask the supported values before asking the agent to read."
+  },
+  "story_ar": {
+    "problem": "إذا قرأ الوكيل سجلًا أو ملفًا مُصدَّرًا من تذاكر الدعم وفيه قيم حساسة، فستدخل هذه القيم في سياقه قبل أن تتمكن من إزالتها.",
+    "gap": "تتعامل مكتبات التنقيح المحلية مع الأنواع الشائعة من البيانات الشخصية، وتحتاج الصيغ الإقليمية وتعليمات التنقيح قبل القراءة إلى عناية خاصة.",
+    "solution": "يوفر MaskKeep لوكيلك سكربتًا واحدًا (1) يعتمد على مكتبة Python القياسية، ويستخدم 7 أنواع من الكواشف لتنقيح القيم المدعومة قبل قراءة ملف محلي. عدد تبعيات التشغيل الإضافية 0.",
+    "value": [
+      {
+        "title": "صيغ إقليمية مدعومة",
+        "detail": "توجد قواعد محددة لأرقام الهوية المصرية والسعودية، وأرقام IBAN في الشرق الأوسط، ومفاتيح Paymob، والأرقام العربية الهندية."
+      },
+      {
+        "title": "يبقى النص مفيدًا للقراءة",
+        "detail": "تحل رموز ثابتة محل القيم التي تطابق القواعد، ويظل النص المحيط بها متاحًا للتحليل."
+      },
+      {
+        "title": "الحدود واضحة",
+        "detail": "تحصي الأداة المطابقات التي تتركها دون تنقيح بسبب انخفاض الثقة. واستعادة القيم خطوة يتولاها المستخدم البشري باستخدام ملف ربط اختياري يُحفظ بعيدًا عن متناول الوكيل."
+      }
+    ],
+    "motivation": "نقّح القيم المدعومة قبل أن تطلب من الوكيل قراءة الملف."
+  },
+  "brand": {
+    "accent": "#22d3ee",
+    "family_line": false
+  }
+}
