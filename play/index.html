@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Redaction Relay · MaskKeep</title>
+<meta name="description" content="Play Redaction Relay: black out sensitive tokens in a simulated log before they reach the model. No tracking; nothing leaves the page.">
+<link rel="canonical" href="https://qidarsarhan.github.io/maskkeep/play/">
+<meta property="og:title" content="Redaction Relay · MaskKeep">
+<meta property="og:description" content="Play Redaction Relay: black out sensitive tokens in a simulated log before they reach the model. No tracking; nothing leaves the page.">
+<meta property="og:image" content="https://qidarsarhan.github.io/maskkeep/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://qidarsarhan.github.io/maskkeep/og.png">
+<link rel="alternate" hreflang="en" href="https://qidarsarhan.github.io/maskkeep/play/">
+<link rel="alternate" hreflang="x-default" href="https://qidarsarhan.github.io/maskkeep/play/">
+<style>
+:root{
+  --bg:#120b1c;--ink:#f3e8fb;--violet:#b77bff;--pink:#ff8fd0;--ok:#2bd576;--bad:#ff4d5e;
+  --card:#1a1024;--border:#3a2a4a;--glow:rgba(183,123,255,.6);--muted:#9a8ba3
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}
+main{width:min(960px,100%);padding:12px}
+h1{font-size:1.2rem;margin:0 0 6px;letter-spacing:.02em;font-weight:800;font-family:'Nunito',system-ui,sans-serif;text-align:center;background:linear-gradient(90deg,var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hud{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-weight:700;margin-bottom:6px;font-size:.9rem}
+.hud span{color:var(--muted)} .hud span b{color:var(--pink)}
+canvas{width:100%;height:auto;aspect-ratio:16/9;background:#0a050f;border:2px solid var(--border);border-radius:14px;display:block;touch-action:manipulation;box-shadow:0 0 40px rgba(183,123,255,.15),inset 0 0 60px rgba(0,0,0,.5)}
+.bar{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;font-weight:700;padding:.7rem 1.1rem;border-radius:10px;border:2px solid currentColor;background:transparent;color:var(--ink);cursor:pointer;min-height:44px;transition:transform .05s,box-shadow .1s}
+button:active{transform:scale(.97)} button:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+#start{color:var(--violet)} #stamp{color:var(--pink)} #pause{color:var(--violet)} #snd{color:var(--violet)}
+.note{font-size:.8rem;margin-top:8px;text-align:center;color:var(--muted)}
+#live,#aim:not(:focus){position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>REDACTION RELAY · MASKKEEP</h1>
+<div class="hud" aria-hidden="true">
+  <span>Score <b id="sc">0</b></span>
+  <span>Combo <b id="cb">x1</b></span>
+  <span>Wave <b id="wv">1</b></span>
+  <span>Leaks <b id="hp">0</b>/3</span>
+</div>
+<canvas id="c" width="960" height="540" role="img" aria-label="Game area: server log scrolls upward. Move the marker and stamp to redact sensitive tokens before they reach the LLM gate at the top."></canvas>
+<div class="bar">
+  <button id="start">Start (Enter)</button>
+  <button id="stamp">Stamp (Space)</button>
+  <button id="pause">Pause (P)</button>
+  <button id="snd" aria-pressed="true">Sound: on (M)</button>
+</div>
+<p class="note">Simulated training exercise, not a real scan result. No tracking; nothing leaves this page.</p>
+<button id="aim">Aim and stamp next token</button>
+<div id="live" aria-live="polite" aria-atomic="true"></div>
+</main>
+<script>
+(function(){
+'use strict';
+const cv=document.getElementById('c'),g=cv.getContext('2d'),W=960,H=540,gateY=60,TOKEN_TOP=12;
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ===== LOG GENERATION =====
+const FIRST_NAMES=['alex','sam','jordan','casey','riley','morgan','taylor','avery','quinn','dakota'];
+const LAST_NAMES=['chen','patel','rodriguez','kim','nguyen','williams','johnson','garcia','miller','davis'];
+const DOMAINS=['example.test','corp.internal','dev.local','staging.zone','test.omni'];
+const KEY_PREFIXES=['sk_test_','sk_live_','rk_test_','pk_test_','ak_'];
+const TOKEN_TYPES={
+  email:{weight:30,gen:()=>`${FIRST_NAMES[rand(FIRST_NAMES.length)]}.${LAST_NAMES[rand(LAST_NAMES.length)]}@${DOMAINS[rand(DOMAINS.length)]}`},
+  key:{weight:25,gen:()=>`${KEY_PREFIXES[rand(KEY_PREFIXES.length)]}${randHex(24)}`},
+  phone:{weight:20,gen:()=>`+${rand(100,999)} ${rand(200,999)} ${rand(1000,9999)}`}
+};
+const HARMLESS=[
+  'GET /health 200','POST /api/v1/events 201','cache hit','db pool ok','metrics flushed',
+  'worker idle','queue depth 12','config reloaded','feature flag updated','heartbeat received'
+];
+const LOG_LEVELS=['INFO','DEBUG','WARN','ERROR'];
+const LOG_TEMPLATES=[
+  '[{level}] {time} request_id={req} {msg}',
+  '{time} [{level}] trace={trace} span={span} {msg}',
+  '[{level}] {time} user={user} session={sess} {msg}',
+  '{time} [{level}] service=api region=us-east {msg}'
+];
+
+function rand(n,m){return m===undefined?Math.floor(Math.random()*n):Math.floor(Math.random()*(m-n+1))+n}
+function randHex(len){let s='';for(let i=0;i<len;i++)s+='0123456789abcdef'[rand(16)];return s}
+String.prototype.capitalize=function(){return this.charAt(0).toUpperCase()+this.slice(1)}
+
+function genLogLine(){
+  const tpl=LOG_TEMPLATES[rand(LOG_TEMPLATES.length)];
+  const level=LOG_LEVELS[rand(LOG_LEVELS.length)];
+  const time=new Date().toISOString().slice(11,23);
+  const req=randHex(12);
+  const trace=randHex(16);
+  const span=randHex(16);
+  const user=FIRST_NAMES[rand(FIRST_NAMES.length)]+rand(100,999);
+  const sess=randHex(20);
+  let msg=HARMLESS[rand(HARMLESS.length)];
+  const tokens=[];
+  if(Math.random()<.7){
+    const words=msg.match(/\w+/g)||[];
+    const count=Math.min(rand(1,3),words.length);
+    for(let i=0;i<count;i++){
+      const types=Object.keys(TOKEN_TYPES);
+      const weights=types.map(t=>TOKEN_TYPES[t].weight);
+      const total=weights.reduce((a,b)=>a+b,0);
+      let r=Math.random()*total,idx=0;
+      while(r>weights[idx]){r-=weights[idx];idx++}
+      const type=types[idx];
+      const val=TOKEN_TYPES[type].gen();
+      tokens.push({type,value:val});
+    }
+    let wi=0;
+    msg=msg.replace(/\w+/g,m=>wi<tokens.length?tokens[wi++].value:m);
+  }
+  let line=tpl.replace('{level}',level).replace('{time}',time).replace('{req}',req).replace('{trace}',trace).replace('{span}',span).replace('{user}',user).replace('{sess}',sess).replace('{msg}',msg);
+  return {text:line,tokens};
+}
+
+// ===== GAME STATE =====
+let S,last=0,running=false,paused=false,snd=true,ac=null;
+let shake=0,flash=0,flashC='255,77,94';
+let parts=[],pops=[],rings=[],banner=null;
+let marker={x:W/2,y:H-120,w:180,h:36,vx:0,vy:0,stampCooldown:0};
+let logLines=[],scrollSpeed=48,nextLineTimer=0,spawnInterval=1.2;
+let comboTimer=0;
+
+const liveRegion=document.getElementById('live');
+let nextLive=0;
+function nextToken(){
+  let target=null;
+  for(const line of logLines){
+    if(line.y-TOKEN_TOP<=gateY||line.y>H)continue;
+    for(const tok of line.tokens){
+      if(!tok.redacted&&tok.hitBox&&(!target||tok.hitBox.y<target.hitBox.y))target=tok;
+    }
+  }
+  return target;
+}
+function live(event=''){
+  if(!event&&S.t<nextLive)return;
+  nextLive=S.t+1;
+  const target=running?nextToken():null;
+  const incoming=target?'Next token: '+target.type+'.':running?'Waiting for a token.':'';
+  const status=(S.over?'Final score ':'Score ')+S.score+', leaks '+S.leaks+' of 3, wave '+S.wave+', combo times '+S.combo+'.';
+  const message=[event,incoming,status].filter(Boolean).join(' ');
+  if(event||liveRegion.textContent!==message)liveRegion.textContent=message;
+}
+function breakCombo(){S.streak=0;S.combo=1;comboTimer=0;}
+function hud(){document.getElementById('sc').textContent=S.score;document.getElementById('cb').textContent='x'+S.combo;document.getElementById('wv').textContent=S.wave;document.getElementById('hp').textContent=S.leaks}
+
+// ===== AUDIO =====
+function A(){if(!snd)return null;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
+function noise(dur,type,f0,f1,vol,pow){const a=A();if(!a)return;const n=a.sampleRate*dur|0,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,pow||2);const s=a.createBufferSource(),f=a.createBiquadFilter(),v=a.createGain();f.type=type;f.frequency.setValueAtTime(f0,a.currentTime);f.frequency.exponentialRampToValueAtTime(Math.max(20,f1),a.currentTime+dur);v.gain.value=vol;s.buffer=b;s.connect(f);f.connect(v);v.connect(a.destination);s.start()}
+function thump(f0,f1,dur,vol){const a=A();if(!a)return;const o=a.createOscillator(),v=a.createGain();o.type='sine';o.frequency.setValueAtTime(f0,a.currentTime);o.frequency.exponentialRampToValueAtTime(f1,a.currentTime+dur);v.gain.setValueAtTime(vol,a.currentTime);v.gain.exponentialRampToValueAtTime(.001,a.currentTime+dur);o.connect(v);v.connect(a.destination);o.start();o.stop(a.currentTime+dur)}
+function tone(k){
+  if(k==='stamp'){noise(.12,'bandpass',2200,180,.28,2);thump(160,50,.15,.4)}
+  else if(k==='leak'){noise(.45,'lowpass',800,50,.45,1.2);thump(110,35,.4,.6)}
+  else if(k==='wave'){noise(.5,'bandpass',300,2800,.22,.7)}
+  else if(k==='over'){noise(1,'lowpass',600,35,.45,1);thump(80,25,.8,.7)}
+  else if(k==='start'){noise(.22,'bandpass',600,2200,.18,1.4)}
+  else if(k==='penalty'){noise(.18,'highpass',3500,800,.2,2)}
+}
+
+// ===== PARTICLES =====
+function burst(x,y,col,n){if(RM)return;for(let i=0;i<n;i++){const a=Math.random()*6.283,s=50+Math.random()*200;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-50,l:.7,m:.7,c:col,sh:0,sz:2+Math.random()*3})}}
+function inkSplash(x,y,w){if(RM)return;for(let i=0;i<18;i++){parts.push({x:x-w/2+Math.random()*w,y:y+8,vx:(Math.random()-.5)*280,vy:-80-Math.random()*180,l:.6,m:.6,c:'#000',sh:1,rot:Math.random()*6,vr:(Math.random()-.5)*10})}}
+function alarmPulse(x,y){if(RM)return;for(let i=0;i<30;i++){const a=Math.random()*6.283,s=100+Math.random()*300;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:.5,m:.5,c:'#ff4d5e',sh:0,sz:3+Math.random()*4})}}
+function pop(x,y,t,c){pops.push({x,y,t,c,l:1,vy:0})}
+function ring(c,big){rings.push({r:10,c:c,l:1,big:big})}
+
+// ===== GAME LOGIC =====
+function reset(){
+  S={score:0,combo:1,wave:1,leaks:0,hits:0,streak:0,misses:0,spawn:0,t:0};
+  logLines=[];parts=[];pops=[];rings=[];banner=null;
+  marker={x:W/2,y:H-120,w:180,h:36,vx:0,vy:0,stampCooldown:0};
+  scrollSpeed=48;spawnInterval=1.2;comboTimer=0;
+  for(let i=0;i<8;i++)spawnLine(true);
+}
+
+function spawnLine(initial=false){
+  const line=genLogLine();
+  const y=initial?H+rand(0,500):H+30;
+  logLines.push({...line,y,tokens:line.tokens.map(t=>({...t,redacted:false,hitBox:null})),scored:false});
+}
+
+function tryStamp(){
+  if(!running||paused)return false;
+  if(marker.stampCooldown>0)return false;
+  marker.stampCooldown=.15;
+  let hitCount=0;
+  const mx1=marker.x-marker.w/2,mx2=marker.x+marker.w/2;
+  const my1=marker.y-marker.h/2,my2=marker.y+marker.h/2;
+  
+  for(const line of logLines){
+    if(line.y<-30||line.y>H+30)continue;
+    for(const tok of line.tokens){
+      if(tok.redacted||!tok.hitBox)continue;
+      // Hit testing against recorded hitbox
+      if(tok.hitBox.x < mx2 && tok.hitBox.x + tok.hitBox.w > mx1 && tok.hitBox.y < my2 && tok.hitBox.y + tok.hitBox.h > my1){
+        tok.redacted=true;
+        hitCount++;
+        inkSplash(tok.hitBox.x+tok.hitBox.w/2,line.y,tok.hitBox.w);
+        burst(tok.hitBox.x+tok.hitBox.w/2,line.y,'#b77bff',12);
+        ring('#b77bff',0);
+        tone('stamp');
+      }
+    }
+  }
+  if(!hitCount){
+    tone('penalty');
+    flash=.4;flashC='255,143,208';shake=RM?0:8;
+    pop(marker.x,marker.y,'HARMLESS','#ff8fd0');
+    breakCombo();
+    S.misses++;
+    S.score=Math.max(0,S.score-25);
+  }else{
+    S.hits++;S.streak++;S.combo=Math.min(12,1+Math.floor(S.streak/3));comboTimer=2;
+    const pts=10*S.combo;S.score+=pts;
+    pop(marker.x,marker.y-40,'+'+pts,'#2bd576');
+    if(S.wave<10&&S.hits>=S.wave*8){S.wave++;banner={t:'WAVE '+S.wave,l:1.5};tone('wave');ring('#ff8fd0',1);scrollSpeed+=6;spawnInterval=Math.max(.5,spawnInterval-.08);}
+  }
+  hud();live(hitCount>1?hitCount+' tokens masked.':hitCount?'Token redacted.':'Miss.');return hitCount>0;
+}
+
+function updateLines(dt){
+  for(const line of logLines)line.y-=scrollSpeed*dt;
+  let leaked=0;
+  for(const line of logLines){
+    if(line.scored)continue;
+    for(const tok of line.tokens){
+      if(!tok.redacted&&line.y-TOKEN_TOP<=gateY){
+        tok.redacted=true; 
+        S.leaks++;leaked++;breakCombo();
+        alarmPulse(W/2,gateY);
+        ring('#ff4d5e',1);
+        flash=.6;flashC='255,77,94';shake=RM?0:14;
+        tone('leak');
+        pop(W/2,90,'LEAK!','#ff4d5e');
+        if(S.leaks>=3){end();return;}
+      }
+    }
+    if(line.y<-40){line.scored=true;}
+  }
+  for(let i=logLines.length-1;i>=0;i--){if(logLines[i].y<-60)logLines.splice(i,1);}
+  if(leaked){hud();live(leaked===1?'Token leaked.':leaked+' tokens leaked.');}
+  S.spawn-=dt;
+  if(S.spawn<=0){spawnLine();S.spawn=spawnInterval;}
+}
+
+function updatePauseBtn(){const b=document.getElementById('pause');if(!b)return;b.textContent=paused?'Resume (P)':'Pause (P)';b.setAttribute('aria-pressed',paused?'true':'false')}
+function togglePause(){if(!running)return;paused=!paused;updatePauseBtn();live(paused?'Paused.':'Resumed.')}
+function end(){running=false;tone('over');const acc=S.hits+S.misses?Math.round(100*S.hits/(S.hits+S.misses)):0;const grade=acc>=95?'A':acc>=85?'B':acc>=70?'C':'D';S.over={acc,grade};live('Token leaked. Game over. Accuracy '+acc+'%, grade '+grade+'.');hud();}
+function start(){if(running&&!paused)return;reset();running=true;paused=false;updatePauseBtn();hud();tone('start');live('Game started. Redact tokens before the gate. Use the Aim and stamp next token button to stamp without aiming manually.')}
+
+// ===== RENDER =====
+function draw(dt){
+  g.save();g.clearRect(0,0,W,H);
+  if(shake>0&&!RM){g.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.86;if(shake<.5)shake=0}
+  
+  const gr=g.createLinearGradient(0,0,0,H);
+  gr.addColorStop(0,'#120b1c');gr.addColorStop(1,'#0a050f');
+  g.fillStyle=gr;g.fillRect(-20,-20,W+40,H+40);
+  const vig=g.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H));
+  vig.addColorStop(0,'rgba(0,0,0,0)');vig.addColorStop(1,'rgba(0,0,0,.45)');
+  g.fillStyle=vig;g.fillRect(0,0,W,H);
+  
+  g.strokeStyle='rgba(183,123,255,.04)';g.lineWidth=1;
+  for(let x=0;x<W;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}
+  for(let y=0;y<H;y+=40){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+  
+  g.strokeStyle='rgba(183,123,255,.6)';g.lineWidth=2;g.setLineDash([10,6]);
+  g.beginPath();g.moveTo(40,gateY);g.lineTo(W-40,gateY);g.stroke();
+  g.setLineDash([]);
+  g.fillStyle='rgba(183,123,255,.15)';g.fillRect(40,gateY-2,W-80,4);
+  g.font='600 11px system-ui';g.fillStyle='rgba(183,123,255,.7)';g.textAlign='center';
+  g.fillText('LLM GATE',W/2,gateY-6);
+  
+  const dangerGrad=g.createLinearGradient(0,gateY-10,0,gateY+30);
+  dangerGrad.addColorStop(0,'rgba(255,77,94,.12)');dangerGrad.addColorStop(1,'rgba(255,77,94,0)');
+  g.fillStyle=dangerGrad;g.fillRect(0,gateY-10,W,40);
+  
+  g.font='500 13px ui-monospace,Consolas,monospace';g.textAlign='center';
+  for(const line of logLines){
+    if(line.y<-30||line.y>H+30)continue;
+    const baseY=line.y;
+    const fullText=line.text;
+    const tw=Math.min(W-80,g.measureText(fullText).width+24);
+    const tx=W/2-tw/2;
+    const isDanger=line.y<100;
+    g.fillStyle=isDanger?'rgba(255,77,94,.08)':'rgba(26,16,36,.7)';
+    g.fillRect(tx,baseY-16,tw,28);
+    g.strokeStyle=isDanger?'rgba(255,77,94,.4)':'rgba(183,123,255,.15)';
+    g.lineWidth=1;g.strokeRect(tx,baseY-16,tw,28);
+    
+    let cursorX=tx+12;
+    let remaining=fullText;
+    for(const tok of line.tokens){
+      const idx=remaining.indexOf(tok.value);
+      if(idx===-1)continue;
+      const before=remaining.slice(0,idx);
+      const tokenText=tok.value;
+      remaining=remaining.slice(idx+tokenText.length);
+      
+      if(before){g.fillStyle='#c9b8d6';g.fillText(before,cursorX+g.measureText(before).width/2,baseY+2);cursorX+=g.measureText(before).width;}
+      
+      const tokW=g.measureText(tokenText).width;
+      // Record hit rectangle
+      tok.hitBox = {x: cursorX-2, y: baseY-TOKEN_TOP, w: tokW+4, h: 24};
+      
+      if(tok.redacted){
+        const redGrad=g.createLinearGradient(cursorX-2,baseY-TOKEN_TOP,cursorX+tokW+2,baseY+8);
+        redGrad.addColorStop(0,'#1a1024');redGrad.addColorStop(0.5,'#000');redGrad.addColorStop(1,'#1a1024');
+        g.fillStyle=redGrad;
+        g.fillRect(cursorX-2,baseY-TOKEN_TOP,tokW+4,20);
+        g.fillStyle='#b77bff';
+        g.fillRect(cursorX-2,baseY-TOKEN_TOP,tokW+4,2);
+        g.fillRect(cursorX-2,baseY+8,tokW+4,2);
+        g.font='500 9px system-ui';g.fillStyle='#ff8fd0';g.fillText('REDACTED',cursorX+tokW/2,baseY+2);g.font='500 13px ui-monospace,Consolas,monospace';
+      }else{
+        const pulse=Math.sin(Date.now()/200+tok.value.length)*0.15+0.85;
+        const tokGrad=g.createLinearGradient(cursorX-2,baseY-TOKEN_TOP,cursorX+tokW+2,baseY+8);
+        tokGrad.addColorStop(0,`rgba(255,143,208,${pulse*.3})`);tokGrad.addColorStop(0.5,`rgba(255,143,208,${pulse*.15})`);tokGrad.addColorStop(1,`rgba(255,143,208,${pulse*.3})`);
+        g.fillStyle=tokGrad;
+        g.fillRect(cursorX-2,baseY-TOKEN_TOP,tokW+4,20);
+        g.fillStyle='#fff';g.fillText(tokenText,cursorX+tokW/2,baseY+2);
+        g.strokeStyle='#ff8fd0';g.lineWidth=1;g.strokeRect(cursorX-2,baseY-TOKEN_TOP,tokW+4,20);
+      }
+      cursorX+=tokW;
+    }
+    if(remaining){g.fillStyle='#c9b8d6';g.fillText(remaining,cursorX+g.measureText(remaining).width/2,baseY+2);}
+  }
+  
+  const mx1=marker.x-marker.w/2,my1=marker.y-marker.h/2;
+  if(!RM){g.shadowColor='#b77bff';g.shadowBlur=24;}
+  const markerGrad=g.createLinearGradient(mx1,my1,mx1,my1+marker.h);
+  markerGrad.addColorStop(0,'rgba(20,10,30,.98)');markerGrad.addColorStop(1,'rgba(10,5,15,.98)');
+  g.fillStyle=markerGrad;
+  const r=8;
+  g.beginPath();
+  if(typeof g.roundRect === 'function') g.roundRect(mx1,my1,marker.w,marker.h,r);
+  else g.rect(mx1,my1,marker.w,marker.h);
+  g.fill();
+  g.shadowBlur=0;
+  g.strokeStyle='#b77bff';g.lineWidth=2;g.strokeRect(mx1,my1,marker.w,marker.h);
+  g.strokeStyle='rgba(183,123,255,.3)';g.lineWidth=1;g.strokeRect(mx1+2,my1+2,marker.w-4,marker.h-4);
+  g.fillStyle='#ff8fd0';g.font='600 11px system-ui';g.textAlign='center';g.fillText('MARKER',marker.x,marker.y+4);
+  g.fillStyle='rgba(255,143,208,.2)';g.font='14px system-ui';g.fillText('🖋',marker.x+marker.w/2-18,marker.y+4);
+  if(marker.stampCooldown>0){
+    const prog=1-marker.stampCooldown/.15;
+    g.fillStyle='rgba(255,143,208,.6)';
+    g.fillRect(mx1,my1-4,marker.w*prog,3);
+  }
+  
+  for(let i=parts.length-1;i>=0;i--){
+    const p=parts[i];
+    p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=300*dt;p.l-=dt;
+    if(p.l<=0){parts.splice(i,1);continue}
+    g.globalAlpha=Math.max(0,p.l/p.m);g.fillStyle=p.c;
+    if(p.sh){p.rot+=p.vr*dt;g.save();g.translate(p.x,p.y);g.rotate(p.rot);g.fillRect(-6,-2,12,4);g.restore()}
+    else g.fillRect(p.x,p.y,p.sz||3,p.sz||3);
+  }
+  g.globalAlpha=1;
+  
+  for(let r=rings.length-1;r>=0;r--){
+    const rg=rings[r];
+    rg.r+=(rg.big?400:200)*dt;rg.l-=dt*(rg.big?1.2:2);
+    if(rg.l<=0){rings.splice(r,1);continue}
+    g.globalAlpha=rg.l*.7;g.strokeStyle=rg.c;g.lineWidth=rg.big?4:2;
+    g.beginPath();g.ellipse(W/2,gateY,rg.r,rg.r*.15,0,0,6.283);g.stroke();
+  }
+  g.globalAlpha=1;
+  
+  g.font='700 16px system-ui';g.textAlign='center';
+  for(let j=pops.length-1;j>=0;j--){
+    const q=pops[j];q.vy-=40*dt;q.y+=q.vy*dt;q.l-=dt*.5;
+    if(q.l<=0){pops.splice(j,1);continue}
+    g.globalAlpha=Math.min(1,q.l*1.5);g.fillStyle=q.c;g.fillText(q.t,W/2,q.y);
+  }
+  g.globalAlpha=1;
+  
+  if(banner){
+    banner.l-=dt;
+    if(banner.l<=0)banner=null;
+    else{
+      const bx=RM?W/2:W/2+Math.max(0,banner.l-1)*800;
+      g.globalAlpha=Math.min(1,banner.l*2);g.fillStyle='#ff8fd0';g.font='900 56px system-ui';g.textAlign='center';
+      g.fillText(banner.t,bx,H/2-10);g.globalAlpha=1;
+    }
+  }
+  
+  if(flash>0&&!RM){g.fillStyle='rgba('+flashC+','+(flash*.25)+')';g.fillRect(-20,-20,W+40,H+40);flash-=dt*2.5}
+  
+  if(S.combo>1){
+    g.fillStyle='rgba(183,123,255,.9)';g.font='800 20px system-ui';g.textAlign='left';
+    g.fillText('COMBO x'+S.combo,20,H-30);
+    g.fillStyle='#b77bff';g.fillRect(20,H-22,Math.min(S.combo*18,200),4);
+  }
+  
+  g.fillStyle='#b77bff';g.font='600 12px system-ui';g.textAlign='right';
+  g.fillText('WAVE '+S.wave+'  SPEED '+scrollSpeed.toFixed(0),W-20,30);
+  
+  g.restore();
+  
+  if(!running){
+    g.fillStyle='rgba(10,5,15,.92)';g.fillRect(0,0,W,H);g.textAlign='center';
+    if(S.over){
+      g.fillStyle='#ff8fd0';g.font='800 40px system-ui';g.fillText('SESSION ENDED',W/2,H/2-100);
+      const panelW=400,panelH=160,panelX=W/2-panelW/2,panelY=H/2-60;
+      const panelGrad=g.createLinearGradient(panelX,panelY,panelX,panelY+panelH);
+      panelGrad.addColorStop(0,'rgba(26,16,36,.95)');panelGrad.addColorStop(1,'rgba(10,5,15,.98)');
+      g.fillStyle=panelGrad;g.fillRect(panelX,panelY,panelW,panelH,12);
+      g.strokeStyle='#b77bff';g.lineWidth=2;g.strokeRect(panelX,panelY,panelW,panelH,12);
+      g.fillStyle='#f3e8fb';g.font='700 22px system-ui';
+      g.fillText('Score: '+S.score,W/2,panelY+40);
+      g.fillText('Accuracy: '+S.over.acc+'%',W/2,panelY+75);
+      g.fillText('Grade: '+S.over.grade,W/2,panelY+110);
+      g.fillStyle='#b77bff';g.font='600 16px system-ui';
+      g.fillText('Press Enter to retry. Simulated exercise, not a real scan.',W/2,H/2+110);
+    }else{
+      g.fillStyle='#ff8fd0';g.font='800 42px system-ui';g.fillText('REDACTION RELAY',W/2,H/2-100);
+      g.fillStyle='#f3e8fb';g.font='600 18px system-ui';
+      g.fillText('Server log scrolls up. Sensitive tokens glow pink.',W/2,H/2-40);
+      g.fillText('Move marker with mouse/touch or arrows. Press Space to stamp.',W/2,H/2-10);
+      g.fillText('Redact tokens before they cross the LLM Gate. 3 leaks = fail.',W/2,H/2+20);
+      g.fillStyle='#b77bff';g.font='700 18px system-ui';g.fillText('Press Enter to start',W/2,H/2+70);
+    }
+  }
+  if(paused&&running){
+    g.fillStyle='rgba(10,5,15,.75)';g.fillRect(0,0,W,H);
+    g.fillStyle='#f3e8fb';g.textAlign='center';g.font='800 36px system-ui';g.fillText('PAUSED',W/2,H/2);
+    g.font='600 16px system-ui';g.fillStyle='#9a8ba3';g.fillText('Press P to resume',W/2,H/2+40);
+  }
+}
+
+function loop(ts){
+  requestAnimationFrame(loop);
+  const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+  if(paused){draw(0);return;}
+  const accel=2200, drag=12, maxSpeed=520;
+  marker.vx*=(1-drag*dt); marker.vy*=(1-drag*dt);
+  marker.x+=marker.vx*dt; marker.y+=marker.vy*dt;
+  marker.x=Math.max(marker.w/2+10,Math.min(W-marker.w/2-10,marker.x));
+  marker.y=Math.max(marker.h/2+10,Math.min(H-marker.h/2-10,marker.y));
+  if(marker.stampCooldown>0)marker.stampCooldown-=dt;
+  if(comboTimer>0){comboTimer-=dt;if(comboTimer<=0){breakCombo();hud();}}
+  if(running){S.t+=dt;updateLines(dt);}
+  draw(dt);
+  if(running)live();
+}
+
+function handlePointer(e){
+  if(paused)return;
+  const rect=cv.getBoundingClientRect();
+  const point=e.changedTouches?.[0]||e;
+  const x=point.clientX-rect.left;
+  const y=point.clientY-rect.top;
+  const scaleX=W/rect.width,scaleY=H/rect.height;
+  marker.x=x*scaleX; marker.y=y*scaleY;
+  marker.x=Math.max(marker.w/2+10,Math.min(W-marker.w/2-10,marker.x));
+  marker.y=Math.max(marker.h/2+10,Math.min(H-marker.h/2-10,marker.y));
+}
+
+cv.addEventListener('mousemove',handlePointer);
+cv.addEventListener('touchmove',e=>{e.preventDefault();handlePointer(e);},{passive:false});
+function stampAtPointer(e){
+  handlePointer(e);
+  tryStamp();
+}
+cv.addEventListener('click',stampAtPointer);
+cv.addEventListener('touchend',e=>{e.preventDefault();stampAtPointer(e);},{passive:false});
+document.getElementById('aim').onclick=()=>{
+  if(!running||paused)return;
+  const target=nextToken();
+  if(!target){live('No token in range.');return;}
+  marker.x=target.hitBox.x+target.hitBox.w/2;
+  marker.y=target.hitBox.y+target.hitBox.h/2;
+  marker.vx=marker.vy=0;
+  tryStamp();
+};
+
+document.getElementById('start').onclick=start;
+document.getElementById('stamp').onclick=tryStamp;
+document.getElementById('pause').onclick=togglePause;
+document.getElementById('snd').onclick=function(){snd=!snd;const b=document.getElementById('snd');b.setAttribute('aria-pressed',snd);b.textContent='Sound: '+(snd?'on':'off')+' (M)';};
+
+addEventListener('keydown',e=>{
+  const k=e.key; const tg=e.target&&e.target.tagName;if((e.key==='Enter'||e.key===' '||e.key==='Spacebar')&&(tg==='BUTTON'||tg==='A'))return;
+  if(k==='Enter'&&!running){start();e.preventDefault();return}
+  if(!paused&&(k===' '||k==='Spacebar')){tryStamp();e.preventDefault();return}
+  if(k==='m'||k==='M'){snd=!snd;const b=document.getElementById('snd');b.setAttribute('aria-pressed',snd);b.textContent='Sound: '+(snd?'on':'off')+' (M)';return}
+  if(k==='p'||k==='P'){togglePause();return}
+  if(!running||paused)return;
+  const force=380;
+  if(k==='ArrowLeft'||k==='a'||k==='A'){marker.vx-=force;e.preventDefault()}
+  else if(k==='ArrowRight'||k==='d'||k==='D'){marker.vx+=force;e.preventDefault()}
+  else if(k==='ArrowUp'||k==='w'||k==='W'){marker.vy-=force;e.preventDefault()}
+  else if(k==='ArrowDown'||k==='s'||k==='S'){marker.vy+=force;e.preventDefault()}
+});
+
+reset();hud();updatePauseBtn();requestAnimationFrame(loop);
+window.__LW={act:tryStamp,start:start,state:()=>({score:S.score,combo:S.combo,wave:S.wave,leaks:S.leaks,hits:S.hits})};
+})();
+</script>
+</body>
+</html>
