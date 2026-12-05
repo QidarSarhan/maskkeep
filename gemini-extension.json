@@ -1,6 +1,6 @@
 {
   "name": "maskkeep",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Mask sensitive values in a local file BEFORE the agent reads it. Use for logs, tickets and CSV exports containing MENA IDs, IBANs, cards or API keys; also handles supported emails and phones. Does not detect names or addresses. اخفِ القيم الحساسة من ملف محلي قبل ما يقرأه الوكيل، وغطِ أرقام الهوية وIBAN ومفاتيح API والإيميلات وأرقام الهاتف في logs وملفات CSV. Not for migration lock-risk reviews, pre-code architecture, payment gateway flows, schema compatibility proofs or spreadsheet conversion.",
   "contextFileName": "GEMINI.md"
 }

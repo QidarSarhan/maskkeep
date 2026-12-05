@@ -908,7 +908,7 @@ def gen_install_block(src, lang="en"):
         ("OpenCode", "unzip `%s-skill.zip` into `.opencode/skills/` (it also reads `.claude/skills/` and `.agents/skills/`)" % n),
         ("GitHub Copilot (CLI, cloud agent, VS Code agent mode)", "unzip `%s-skill.zip` into `.github/skills/` or `~/.copilot/skills/`" % n),
         ("Google Antigravity (IDE, app, CLI)", "copy the skill to `.agents/skills/%s/` or `~/.gemini/config/skills/%s/`" % (n, n)),
-        ("skills CLI", "`npx skills add %s --skill %s`" % (repo, n)),
+        ("skills CLI", "`npx skills add %s`" % repo),
         ("Tools that read only AGENTS.md", "copy the skill to `.agents/skills/%s/` and append `adapters/AGENTS.snippet.md` to `AGENTS.md`" % n),
         ("ChatGPT / Gemini / other web chats", "paste `adapters/chat-prompt.md`; run the scripts locally and paste their output back"),
     ]
@@ -936,7 +936,7 @@ def gen_install_block(src, lang="en"):
             ("OpenCode", "فك ضغط `%s-skill.zip` في `.opencode/skills/` (يقرأ أيضًا `.claude/skills/` و`.agents/skills/`)" % n),
             ("GitHub Copilot (CLI, cloud agent, VS Code agent mode)", "فك ضغط `%s-skill.zip` في `.github/skills/` أو `~/.copilot/skills/`" % n),
             ("Google Antigravity (IDE, app, CLI)", "انسخ المهارة إلى `.agents/skills/%s/` أو `~/.gemini/config/skills/%s/`" % (n, n)),
-            ("skills CLI", "`npx skills add %s --skill %s`" % (repo, n)),
+            ("skills CLI", "`npx skills add %s`" % repo),
             ("الأدوات التي تقرأ AGENTS.md فقط", "انسخ المهارة إلى `.agents/skills/%s/` وألحق محتوى `adapters/AGENTS.snippet.md` بملف `AGENTS.md`" % n),
             ("ChatGPT / Gemini / محادثات الويب الأخرى", "الصق `adapters/chat-prompt.md`، ثم شغّل السكربتات محليًا والصق مخرجاتها في المحادثة"),
         ]
@@ -976,7 +976,7 @@ def generated(src):
         "adapters/AGENTS.snippet.md": gen_agents_snippet(src),
         "adapters/chat-prompt.md": gen_chat_prompt(src),
     }
-    readme = os.path.join(ROOT, "README.md")
+    readme = os.path.join(ROOT, "docs", "README.en.md.in")
     with open(readme, encoding="utf-8") as fh:
         files["README.md"] = render_readme(src, fh.read())
     ar = os.path.join(ROOT, "README.ar.md")
