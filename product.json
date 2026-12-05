@@ -109,6 +109,11 @@
     "motivation": "نقّح القيم المدعومة قبل أن تطلب من الوكيل قراءة الملف."
   },
   "brand": {
+    "background": "#190c16",
+    "surface": "#251326",
+    "primary": "#b77bff",
+    "text": "#fff1fa",
+    "muted": "#d6b9ce",
     "accent": "#22d3ee",
     "family_line": false
   }

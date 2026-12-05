@@ -1,71 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1052" width="1280" height="1052" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
 <title id="t">MaskKeep at a glance</title>
 <desc id="d">Mask known sensitive value types before agents read them. Numbers: 1 standard-library script; 7 detector types; 0 runtime dependencies.</desc>
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
-<rect width="1280" height="760" fill="#ffffff"/>
-<text x="60" y="84" font-size="52" font-weight="800" fill="#0f172a" text-anchor="start">MaskKeep</text>
-<text x="60" y="126" font-size="24" font-weight="400" fill="#475569" text-anchor="start">Mask known sensitive value types before agents read them</text>
-<rect x="60" y="160" width="373" height="128" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-<text x="84" y="232" font-size="60" font-weight="800" fill="#1d4ed8" text-anchor="start">1</text>
-<text x="84" y="262" font-size="16.5" font-weight="500" fill="#475569" text-anchor="start">standard-library script</text>
-<rect x="453" y="160" width="373" height="128" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-<text x="477" y="232" font-size="60" font-weight="800" fill="#1d4ed8" text-anchor="start">7</text>
-<text x="477" y="262" font-size="16.5" font-weight="500" fill="#475569" text-anchor="start">detector types</text>
-<rect x="847" y="160" width="373" height="128" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-<text x="871" y="232" font-size="60" font-weight="800" fill="#1d4ed8" text-anchor="start">0</text>
-<text x="871" y="262" font-size="16.5" font-weight="500" fill="#475569" text-anchor="start">runtime dependencies</text>
-<text x="60" y="340" font-size="24" font-weight="700" fill="#0f172a" text-anchor="start">How it works</text>
-<rect x="60" y="362" width="276" height="168" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-<circle cx="88" cy="394" r="15" fill="#1d4ed8"/>
-<text x="88" y="400" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
-<text x="112" y="400" font-size="18.5" font-weight="700" fill="#0f172a" text-anchor="start">Keep the original</text>
-<text x="112" y="425" font-size="18.5" font-weight="700" fill="#0f172a" text-anchor="start">unread</text>
-<text x="80" y="458" font-size="15" font-weight="400" fill="#475569" text-anchor="start">Pass the local file path to</text>
-<text x="80" y="478" font-size="15" font-weight="400" fill="#475569" text-anchor="start">the script before the agent</text>
-<text x="80" y="498" font-size="15" font-weight="400" fill="#475569" text-anchor="start">reads its contents.</text>
-<rect x="354" y="362" width="276" height="168" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-<circle cx="382" cy="394" r="15" fill="#1d4ed8"/>
-<text x="382" y="400" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
-<text x="406" y="400" font-size="18.5" font-weight="700" fill="#0f172a" text-anchor="start">Match known formats</text>
-<text x="374" y="446" font-size="15" font-weight="400" fill="#475569" text-anchor="start">Check supported IDs, IBANs,</text>
-<text x="374" y="466" font-size="15" font-weight="400" fill="#475569" text-anchor="start">cards, keys, emails and</text>
-<text x="374" y="486" font-size="15" font-weight="400" fill="#475569" text-anchor="start">phones, including Arabic-</text>
-<text x="374" y="507" font-size="15" font-weight="400" fill="#475569" text-anchor="start">Indic digits.</text>
-<rect x="649" y="362" width="276" height="168" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-<circle cx="677" cy="394" r="15" fill="#1d4ed8"/>
-<text x="677" y="400" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
-<text x="701" y="400" font-size="18.5" font-weight="700" fill="#0f172a" text-anchor="start">Write a masked copy</text>
-<text x="669" y="446" font-size="15" font-weight="400" fill="#475569" text-anchor="start">Replace selected matches</text>
-<text x="669" y="466" font-size="15" font-weight="400" fill="#475569" text-anchor="start">with stable tokens; save a</text>
-<text x="669" y="486" font-size="15" font-weight="400" fill="#475569" text-anchor="start">restore map only when</text>
-<text x="669" y="507" font-size="15" font-weight="400" fill="#475569" text-anchor="start">requested.</text>
-<rect x="944" y="362" width="276" height="168" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-<circle cx="972" cy="394" r="15" fill="#1d4ed8"/>
-<text x="972" y="400" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
-<text x="996" y="400" font-size="18.5" font-weight="700" fill="#0f172a" text-anchor="start">Read and report</text>
-<text x="964" y="446" font-size="15" font-weight="400" fill="#475569" text-anchor="start">Read only the masked copy</text>
-<text x="964" y="466" font-size="15" font-weight="400" fill="#475569" text-anchor="start">and report masked types and</text>
-<text x="964" y="486" font-size="15" font-weight="400" fill="#475569" text-anchor="start">skipped low-confidence</text>
-<text x="964" y="507" font-size="15" font-weight="400" fill="#475569" text-anchor="start">findings.</text>
-<text x="60" y="580" font-size="22" font-weight="700" fill="#0f172a" text-anchor="start">What it does not do</text>
-<text x="84" y="612" font-size="16" font-weight="400" fill="#475569" text-anchor="start">Rules miss names, addresses, free text, images, password assignments, opaque Bearer tokens, unprefixed AWS</text>
-<text x="84" y="634" font-size="16" font-weight="400" fill="#475569" text-anchor="start">secret keys, some email/phone formats, and zero-width, tab, line-break or mixed group separators. Meeza/mada-</text>
-<text x="84" y="655" font-size="16" font-weight="400" fill="#475569" text-anchor="start">specific coverage is unverified. Egyptian IDs have no public checksum; the heuristic 4-4-4-2 form can flag</text>
-<text x="84" y="677" font-size="16" font-weight="400" fill="#475569" text-anchor="start">plausible ordinary 14-digit numbers and make guard block a file; Saudi Luhn is an unofficial heuristic. Low-</text>
-<text x="84" y="698" font-size="16" font-weight="400" fill="#475569" text-anchor="start">confidence findings are skipped by default and unknown formats can be missed.</text>
-<circle cx="68" cy="607" r="4" fill="#94a3b8"/>
-<text x="84" y="726" font-size="16" font-weight="400" fill="#475569" text-anchor="start">Mask before reading is an instruction; chat data is already exposed. Guard checks medium/high findings only and</text>
-<text x="84" y="748" font-size="16" font-weight="400" fill="#475569" text-anchor="start">reports clean for context-free Saudi IDs. The optional Claude Code Read hook wrapper maps findings/errors to</text>
-<text x="84" y="769" font-size="16" font-weight="400" fill="#475569" text-anchor="start">exit 2; exit 1 alone does not block. Wrapper tests are supplied but unrun; live integration is untested.</text>
-<circle cx="68" cy="721" r="4" fill="#94a3b8"/>
-<text x="84" y="797" font-size="16" font-weight="400" fill="#475569" text-anchor="start">The optional restore map contains original values in plaintext and belongs outside the project and the agent's</text>
-<text x="84" y="818" font-size="16" font-weight="400" fill="#475569" text-anchor="start">reach.</text>
-<circle cx="68" cy="791" r="4" fill="#94a3b8"/>
-<text x="84" y="846" font-size="16" font-weight="400" fill="#475569" text-anchor="start">No privacy or compliance guarantee; a clean scan is not proof of safety. Tests covered five Python versions on</text>
-<text x="84" y="868" font-size="16" font-weight="400" fill="#475569" text-anchor="start">Linux, not Python 3.10, Windows or macOS; precision/recall is unmeasured, and an earlier single-machine</text>
-<text x="84" y="889" font-size="16" font-weight="400" fill="#475569" text-anchor="start">measurement taken before the bounded-window fix found repeated unterminated PEM input slow. An unrelated PyPI</text>
-<text x="84" y="911" font-size="16" font-weight="400" fill="#475569" text-anchor="start">package has similar reversible-masking functionality; availability of the MaskKeep name is unverified.</text>
-<circle cx="68" cy="841" r="4" fill="#94a3b8"/>
-<text x="60" y="722" font-size="13" font-weight="400" fill="#475569" text-anchor="start">Works with: Claude.ai · Claude Code · ChatGPT · OpenAI Codex · Gemini · Gemini CLI · OpenCode · GitHub Copilot · skills CLI · Google Antigravity</text>
-<text x="60" y="746" font-size="13" font-weight="600" fill="#0f172a" text-anchor="start">Apache-2.0 · Python 3.8+ · standard library only</text>
+<rect width="1280" height="1052" fill="#190c16"/>
+<text x="60" y="84" font-size="52" font-weight="800" fill="#fff1fa" text-anchor="start">MaskKeep</text>
+<text x="60" y="126" font-size="24" font-weight="400" fill="#d6b9ce" text-anchor="start">Mask known sensitive value types before agents read them</text>
+<rect x="60" y="160" width="373" height="136" rx="12" fill="#251326" stroke="#251326" stroke-width="1.5"/>
+<text x="84" y="232" font-size="60" font-weight="800" fill="#b77bff" text-anchor="start">1</text>
+<text x="84" y="262" font-size="16.5" font-weight="500" fill="#d6b9ce" text-anchor="start">standard-library script</text>
+<rect x="453" y="160" width="373" height="136" rx="12" fill="#251326" stroke="#251326" stroke-width="1.5"/>
+<text x="477" y="232" font-size="60" font-weight="800" fill="#b77bff" text-anchor="start">7</text>
+<text x="477" y="262" font-size="16.5" font-weight="500" fill="#d6b9ce" text-anchor="start">detector types</text>
+<rect x="847" y="160" width="373" height="136" rx="12" fill="#251326" stroke="#251326" stroke-width="1.5"/>
+<text x="871" y="232" font-size="60" font-weight="800" fill="#b77bff" text-anchor="start">0</text>
+<text x="871" y="262" font-size="16.5" font-weight="500" fill="#d6b9ce" text-anchor="start">runtime dependencies</text>
+<text x="60" y="348" font-size="24" font-weight="700" fill="#fff1fa" text-anchor="start">How it works</text>
+<rect x="60" y="370" width="276" height="177" rx="12" fill="#251326" stroke="#251326" stroke-width="1.5"/>
+<circle cx="88" cy="402" r="15" fill="#b77bff"/>
+<text x="88" y="408" font-size="16" font-weight="700" fill="#190c16" text-anchor="middle">1</text>
+<text x="112" y="408" font-size="18.5" font-weight="700" fill="#fff1fa" text-anchor="start">Keep the original</text>
+<text x="112" y="433" font-size="18.5" font-weight="700" fill="#fff1fa" text-anchor="start">unread</text>
+<text x="80" y="466" font-size="15" font-weight="400" fill="#d6b9ce" text-anchor="start">Pass the local file path to</text>
+<text x="80" y="486" font-size="15" font-weight="400" fill="#d6b9ce" text-anchor="start">the script before the agent</text>
+<text x="80" y="506" font-size="15" font-weight="400" fill="#d6b9ce" text-anchor="start">reads its contents.</text>
+<rect x="354" y="370" width="276" height="177" rx="12" fill="#251326" stroke="#251326" stroke-width="1.5"/>
+<circle cx="382" cy="402" r="15" fill="#b77bff"/>
+<text x="382" y="408" font-size="16" font-weight="700" fill="#190c16" text-anchor="middle">2</text>
+<text x="406" y="408" font-size="18.5" font-weight="700" fill="#fff1fa" text-anchor="start">Match known formats</text>
+<text x="374" y="454" font-size="15" font-weight="400" fill="#d6b9ce" text-anchor="start">Check supported IDs, IBANs,</text>
+<text x="374" y="474" font-size="15" font-weight="400" fill="#d6b9ce" text-anchor="start">cards, keys, emails and</text>
+<text x="374" y="494" font-size="15" font-weight="400" fill="#d6b9ce" text-anchor="start">phones, including Arabic-</text>
+<text x="374" y="515" font-size="15" font-weight="400" fill="#d6b9ce" text-anchor="start">Indic digits.</text>
+<rect x="649" y="370" width="276" height="177" rx="12" fill="#251326" stroke="#251326" stroke-width="1.5"/>
+<circle cx="677" cy="402" r="15" fill="#b77bff"/>
+<text x="677" y="408" font-size="16" font-weight="700" fill="#190c16" text-anchor="middle">3</text>
+<text x="701" y="408" font-size="18.5" font-weight="700" fill="#fff1fa" text-anchor="start">Write a masked copy</text>
+<text x="669" y="454" font-size="15" font-weight="400" fill="#d6b9ce" text-anchor="start">Replace selected matches</text>
+<text x="669" y="474" font-size="15" font-weight="400" fill="#d6b9ce" text-anchor="start">with stable tokens; save a</text>
+<text x="669" y="494" font-size="15" font-weight="400" fill="#d6b9ce" text-anchor="start">restore map only when</text>
+<text x="669" y="515" font-size="15" font-weight="400" fill="#d6b9ce" text-anchor="start">requested.</text>
+<rect x="944" y="370" width="276" height="177" rx="12" fill="#251326" stroke="#251326" stroke-width="1.5"/>
+<circle cx="972" cy="402" r="15" fill="#b77bff"/>
+<text x="972" y="408" font-size="16" font-weight="700" fill="#190c16" text-anchor="middle">4</text>
+<text x="996" y="408" font-size="18.5" font-weight="700" fill="#fff1fa" text-anchor="start">Read and report</text>
+<text x="964" y="454" font-size="15" font-weight="400" fill="#d6b9ce" text-anchor="start">Read only the masked copy</text>
+<text x="964" y="474" font-size="15" font-weight="400" fill="#d6b9ce" text-anchor="start">and report masked types and</text>
+<text x="964" y="494" font-size="15" font-weight="400" fill="#d6b9ce" text-anchor="start">skipped low-confidence</text>
+<text x="964" y="515" font-size="15" font-weight="400" fill="#d6b9ce" text-anchor="start">findings.</text>
+<text x="60" y="597" font-size="22" font-weight="700" fill="#fff1fa" text-anchor="start">What it does not do</text>
+<text x="84" y="629" font-size="16" font-weight="400" fill="#d6b9ce" text-anchor="start">Rules miss names, addresses, free text, images, password assignments, opaque Bearer tokens, unprefixed AWS</text>
+<text x="84" y="651" font-size="16" font-weight="400" fill="#d6b9ce" text-anchor="start">secret keys, some email/phone formats, and zero-width, tab, line-break or mixed group separators. Meeza/mada-</text>
+<text x="84" y="672" font-size="16" font-weight="400" fill="#d6b9ce" text-anchor="start">specific coverage is unverified. Egyptian IDs have no public checksum; the heuristic 4-4-4-2 form can flag</text>
+<text x="84" y="694" font-size="16" font-weight="400" fill="#d6b9ce" text-anchor="start">plausible ordinary 14-digit numbers and make guard block a file; Saudi Luhn is an unofficial heuristic. Low-</text>
+<text x="84" y="715" font-size="16" font-weight="400" fill="#d6b9ce" text-anchor="start">confidence findings are skipped by default and unknown formats can be missed.</text>
+<circle cx="68" cy="624" r="4" fill="#b77bff"/>
+<text x="84" y="743" font-size="16" font-weight="400" fill="#d6b9ce" text-anchor="start">Mask before reading is an instruction; chat data is already exposed. Guard checks medium/high findings only and</text>
+<text x="84" y="765" font-size="16" font-weight="400" fill="#d6b9ce" text-anchor="start">reports clean for context-free Saudi IDs. The optional Claude Code Read hook wrapper maps findings/errors to</text>
+<text x="84" y="786" font-size="16" font-weight="400" fill="#d6b9ce" text-anchor="start">exit 2; exit 1 alone does not block. Wrapper tests are supplied but unrun; live integration is untested.</text>
+<circle cx="68" cy="738" r="4" fill="#b77bff"/>
+<text x="84" y="814" font-size="16" font-weight="400" fill="#d6b9ce" text-anchor="start">The optional restore map contains original values in plaintext and belongs outside the project and the agent's</text>
+<text x="84" y="835" font-size="16" font-weight="400" fill="#d6b9ce" text-anchor="start">reach.</text>
+<circle cx="68" cy="809" r="4" fill="#b77bff"/>
+<text x="84" y="863" font-size="16" font-weight="400" fill="#d6b9ce" text-anchor="start">No privacy or compliance guarantee; a clean scan is not proof of safety. Tests covered five Python versions on</text>
+<text x="84" y="885" font-size="16" font-weight="400" fill="#d6b9ce" text-anchor="start">Linux, not Python 3.10, Windows or macOS; precision/recall is unmeasured, and an earlier single-machine</text>
+<text x="84" y="906" font-size="16" font-weight="400" fill="#d6b9ce" text-anchor="start">measurement taken before the bounded-window fix found repeated unterminated PEM input slow. An unrelated PyPI</text>
+<text x="84" y="928" font-size="16" font-weight="400" fill="#d6b9ce" text-anchor="start">package has similar reversible-masking functionality; availability of the MaskKeep name is unverified.</text>
+<circle cx="68" cy="858" r="4" fill="#b77bff"/>
+<text x="60" y="987" font-size="13" font-weight="400" fill="#d6b9ce" text-anchor="start">Works with: Claude.ai · Claude Code · ChatGPT · OpenAI Codex · Gemini · Gemini CLI ·</text>
+<text x="60" y="1005" font-size="13" font-weight="400" fill="#d6b9ce" text-anchor="start">OpenCode · GitHub Copilot · skills CLI · Google Antigravity</text>
+<text x="60" y="1028" font-size="13" font-weight="600" fill="#fff1fa" text-anchor="start">Apache-2.0 · Python 3.8+ · standard library only</text>
 </svg>
