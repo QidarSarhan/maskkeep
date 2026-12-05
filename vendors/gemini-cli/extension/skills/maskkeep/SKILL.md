@@ -4,7 +4,7 @@ description: Mask sensitive values in a local file BEFORE the agent reads it. Us
 license: Apache-2.0
 compatibility: Requires Python 3.8+ and the standard library only; offline UTF-8 text up to 5 MB. Reviewed tests passed on Linux with Python 3.8, 3.9, 3.11, 3.12 and 3.13; Python 3.10, Windows and macOS were not tested. Windows command is py -3 -I.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   author: "Qidar Sarhan"
 ---
 

@@ -2,7 +2,12 @@
 
 All notable changes are listed here. Format follows Keep a Changelog; versions follow Semantic Versioning.
 
-## [0.1.0] - unreleased
+## [0.1.1] - 2026-12-05
+
+- Fixed the at-a-glance image: it now uses the product's brand colours and its height follows the content, so the limits list no longer overlaps the footer.
+- Fixed CI: line endings are kept as LF on every platform, and the Python 3.8 job runs on ubuntu-22.04.
+
+## [0.1.0] - 2026-12-05
 
 - Added generation and tests for the Agent Plugins 1.0.0 root manifest and layout; live client installation is unverified.
 - Renamed from maskvault to maskkeep before first public release.
