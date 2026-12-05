@@ -2,7 +2,7 @@
 
 **نقّح القيم الحساسة المدعومة في ملف محلي قبل أن يقرأه وكيل البرمجة.** تغطي القواعد المحلية هويات إقليمية وIBAN وبطاقات ومفاتيح API وبريدًا وهواتف، مع استعادة اختيارية ينفذها الإنسان وحده.
 
-[English](README.md) · [الأمان](SECURITY.md) · [سجل التغييرات](CHANGELOG.md) · [المساهمة](CONTRIBUTING.md)
+[English](README.md) · [الأمان](SECURITY.md) · [سجل التغييرات](CHANGELOG.md) · [المساهمة](CONTRIBUTING.md) · [الموقع](https://QidarSarhan.github.io/maskkeep/) · [الموقع بالعربية](https://QidarSarhan.github.io/maskkeep/ar/) · [![skills.sh](https://skills.sh/b/QidarSarhan/maskkeep)](https://skills.sh/QidarSarhan/maskkeep)
 
 ![MaskKeep بنظرة سريعة](docs/at-a-glance.svg)
 

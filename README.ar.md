@@ -2,7 +2,7 @@
 
 **نقّح القيم الحساسة المدعومة في ملف محلي قبل أن يقرأه وكيل البرمجة.** تغطي القواعد المحلية هويات إقليمية وIBAN وبطاقات ومفاتيح API وبريدًا وهواتف، مع استعادة اختيارية ينفذها الإنسان وحده.
 
-[English](README.md) · [الأمان](SECURITY.md) · [سجل التغييرات](CHANGELOG.md) · [المساهمة](CONTRIBUTING.md)
+[English](README.md) · [الأمان](SECURITY.md) · [سجل التغييرات](CHANGELOG.md) · [المساهمة](CONTRIBUTING.md) · [الموقع](https://QidarSarhan.github.io/maskkeep/) · [الموقع بالعربية](https://QidarSarhan.github.io/maskkeep/ar/) · [![skills.sh](https://skills.sh/b/QidarSarhan/maskkeep)](https://skills.sh/QidarSarhan/maskkeep)
 
 ![MaskKeep بنظرة سريعة](docs/at-a-glance.svg)
 
@@ -111,7 +111,7 @@ python3 -I skills/maskkeep/scripts/maskkeep.py mask examples/sample-input.txt
 | OpenCode | فك ضغط `maskkeep-skill.zip` في `.opencode/skills/` (يقرأ أيضًا `.claude/skills/` و`.agents/skills/`) |
 | GitHub Copilot (CLI, cloud agent, VS Code agent mode) | فك ضغط `maskkeep-skill.zip` في `.github/skills/` أو `~/.copilot/skills/` |
 | Google Antigravity (IDE, app, CLI) | انسخ المهارة إلى `.agents/skills/maskkeep/` أو `~/.gemini/config/skills/maskkeep/` |
-| skills CLI | `npx skills add QidarSarhan/maskkeep --skill maskkeep` |
+| skills CLI | `npx skills add QidarSarhan/maskkeep` |
 | الأدوات التي تقرأ AGENTS.md فقط | انسخ المهارة إلى `.agents/skills/maskkeep/` وألحق محتوى `adapters/AGENTS.snippet.md` بملف `AGENTS.md` |
 | ChatGPT / Gemini / محادثات الويب الأخرى | الصق `adapters/chat-prompt.md`، ثم شغّل السكربتات محليًا والصق مخرجاتها في المحادثة |
 

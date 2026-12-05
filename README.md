@@ -2,7 +2,7 @@
 
 **Mask supported sensitive values in a local file before your coding agent reads it.** Local rules cover regional IDs, IBANs, cards, API keys, emails and phones, with optional human-only restoration.
 
-[العربية](README.ar.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+[العربية](README.ar.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Website](https://QidarSarhan.github.io/maskkeep/) · [Arabic site](https://QidarSarhan.github.io/maskkeep/ar/) · [![skills.sh](https://skills.sh/b/QidarSarhan/maskkeep)](https://skills.sh/QidarSarhan/maskkeep)
 
 ![MaskKeep at a glance](docs/at-a-glance.svg)
 
@@ -72,7 +72,7 @@ Expect the masked ticket shown above, saved in [`docs/demo/maskkeep-output.txt`]
 | Skill name (`product.json` name) | `maskkeep` |
 | Plugin id (`product.json` name) | `maskkeep` |
 
-**Install only from official channels:** use the `QidarSarhan/maskkeep` repository and its published releases once available. No release has been published yet.
+**Install only from official channels:** use the `QidarSarhan/maskkeep` repository and its published releases once available. The owner is still a placeholder; no release has been published yet.
 
 ### Tool verification
 
@@ -111,7 +111,7 @@ Every tool has its own ready-to-copy folder with step-by-step instructions in [`
 | OpenCode | unzip `maskkeep-skill.zip` into `.opencode/skills/` (it also reads `.claude/skills/` and `.agents/skills/`) |
 | GitHub Copilot (CLI, cloud agent, VS Code agent mode) | unzip `maskkeep-skill.zip` into `.github/skills/` or `~/.copilot/skills/` |
 | Google Antigravity (IDE, app, CLI) | copy the skill to `.agents/skills/maskkeep/` or `~/.gemini/config/skills/maskkeep/` |
-| skills CLI | `npx skills add QidarSarhan/maskkeep --skill maskkeep` |
+| skills CLI | `npx skills add QidarSarhan/maskkeep` |
 | Tools that read only AGENTS.md | copy the skill to `.agents/skills/maskkeep/` and append `adapters/AGENTS.snippet.md` to `AGENTS.md` |
 | ChatGPT / Gemini / other web chats | paste `adapters/chat-prompt.md`; run the scripts locally and paste their output back |
 
