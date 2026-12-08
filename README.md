@@ -78,12 +78,12 @@ Expect the masked ticket shown above, saved in [`docs/demo/maskkeep-output.txt`]
 
 | Tool | Tested vs untested |
 |---|---|
-| Claude Code | Layout checked against the vendor documentation (not run in a live agent session); live registry install unverified until publication. |
-| OpenAI Codex | Layout checked against the vendor documentation (not run in a live agent session); live registry install unverified until publication. |
-| Gemini CLI | Layout checked against the vendor documentation (not run in a live agent session); live registry install unverified until publication. |
-| OpenCode | Layout checked against the vendor documentation (not run in a live agent session); live registry install unverified until publication. |
-| GitHub Copilot | Layout checked against the vendor documentation (not run in a live agent session); live registry install unverified until publication. |
-| skills CLI | Layout checked against the vendor documentation (not run in a live agent session); live registry install unverified until publication. |
+| Claude Code | Layout checked against the vendor documentation (not run in a live agent session); live registry install not yet verified in a live agent session. |
+| OpenAI Codex | Layout checked against the vendor documentation (not run in a live agent session); live registry install not yet verified in a live agent session. |
+| Gemini CLI | Layout checked against the vendor documentation (not run in a live agent session); live registry install not yet verified in a live agent session. |
+| OpenCode | Layout checked against the vendor documentation (not run in a live agent session); live registry install not yet verified in a live agent session. |
+| GitHub Copilot | Layout checked against the vendor documentation (not run in a live agent session); live registry install not yet verified in a live agent session. |
+| skills CLI | Layout checked against the vendor documentation (not run in a live agent session); live registry install not yet verified in a live agent session. |
 | Claude.ai | Vendor docs only; untested. |
 | ChatGPT | Vendor docs only; untested. |
 | Gemini web/app | Vendor docs only; untested. |
