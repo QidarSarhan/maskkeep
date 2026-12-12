@@ -200,7 +200,7 @@ def gen_plugin(src):
 
 
 def gen_agent_plugin(src):
-    """Portable manifest; skills/ is auto-discovered, with no MCP servers."""
+    """Portable manifest with a skill under skills/ and no MCP servers."""
     out = {
         "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
         "name": src["name"],
@@ -795,7 +795,7 @@ def gen_launch_md(src):
     repo = p["repo"]
     return """# Launch kit (generated)
 
-Use after the repository is public. Replace `%(repo)s` with the real repository first. Every number below comes from `product.json`.
+Public repository: `%(repo)s`. Every number below comes from `product.json`.
 
 ## One-line tagline
 
@@ -923,9 +923,9 @@ def gen_install_block(src, lang="en"):
 
     lines += ["", "### Agent Plugins 1.0 layout", ""]
     if lang == "ar":
-        lines += ["تتبع الحزمة تخطيط Agent Plugins 1.0.0: ملف `plugin.json` في الجذر والمهارة المكتشفة تلقائيًا في `skills/%s/SKILL.md`. لا تتضمن خوادم MCP أو ملف `mcp.json`. يبقى بيان Claude Code في `.claude-plugin/plugin.json`." % n]
+        lines += ["تتبع الحزمة تخطيط Agent Plugins 1.0.0: ملف `plugin.json` في الجذر وملف المهارة في `skills/%s/SKILL.md`. لا تتضمن خوادم MCP أو ملف `mcp.json`. يبقى بيان Claude Code في `.claude-plugin/plugin.json`." % n]
     else:
-        lines += ["The package follows the [Agent Plugins 1.0.0](https://agent-plugins.org) layout: root `plugin.json` and an auto-discovered skill at `skills/%s/SKILL.md`. It ships no MCP servers or `mcp.json`. Claude Code keeps its separate `.claude-plugin/plugin.json`." % n]
+        lines += ["The package follows the [Agent Plugins 1.0.0](https://agent-plugins.org) layout: root `plugin.json` and a skill at `skills/%s/SKILL.md`. It ships no MCP servers or `mcp.json`. Claude Code keeps its separate `.claude-plugin/plugin.json`." % n]
     if lang == "ar":
         lines = [INSTALL_START, "",
                  "لكل أداة مجلد جاهز للنسخ مع تعليمات تفصيلية في [`vendors/`](vendors/README.md).", "",
@@ -949,7 +949,7 @@ def gen_install_block(src, lang="en"):
         if not repo_is_real(src):
             lines += ["", "> استبدل `%s` بالمستودع المنشور عند توفره." % repo]
         lines += ["", "### Agent Plugins 1.0 layout", "",
-                  "تتبع الحزمة بنية Agent Plugins 1.0.0، مع ملف `plugin.json` في الجذر ومهارة تُكتشف تلقائيًا في `skills/%s/SKILL.md`. لا تتضمن خوادم MCP أو ملف `mcp.json`. يبقى ملف بيان Claude Code في `.claude-plugin/plugin.json`." % n]
+                  "تتبع الحزمة بنية Agent Plugins 1.0.0، مع ملف `plugin.json` في الجذر وملف المهارة في `skills/%s/SKILL.md`. لا تتضمن خوادم MCP أو ملف `mcp.json`. يبقى ملف بيان Claude Code في `.claude-plugin/plugin.json`." % n]
     lines += ["", INSTALL_END]
     return "\n".join(lines)
 

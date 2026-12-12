@@ -53,6 +53,29 @@ class GeneratedFilesTest(unittest.TestCase):
                          re.findall(r"`([^`]+)`", arabic_install))
         self.assertIn("خارج نطاق وصول الوكيل", arabic)
 
+    def test_public_install_copy(self):
+        for lang in ('en', 'ar'):
+            template = _read('docs/README.{}.md.in'.format(lang))
+            readme = build.render_readme(SRC, template, lang)
+            for stale in ('owner is still a placeholder', 'No release has been published',
+                          'لم يُنشر أي إصدار', 'auto-discovered skill', 'تُكتشف تلقائيًا'):
+                self.assertNotIn(stale, readme)
+            self.assertIn('/releases', readme)
+
+    def test_launch_kit_uses_public_repository(self):
+        kit = build.gen_launch_md(SRC)
+        self.assertIn('Public repository:', kit)
+        self.assertIn(SRC['product']['repo'], kit)
+        self.assertNotIn('Use after the repository is public', kit)
+        self.assertNotIn('with the real repository first', kit)
+
+    def test_security_policy_describes_source_checks_and_bundle_output(self):
+        policy = build.gen_community(SRC)['SECURITY.md'].decode('utf-8')
+        self.assertIn('checks known import and call patterns in the source', policy)
+        self.assertIn('The release build writes a', policy)
+        self.assertIn('SHA256SUMS', policy)
+        self.assertNotIn('Every release carries', policy)
+
     def test_generated_files_are_in_sync(self):
         out = subprocess.run([sys.executable, "-I", os.path.join(REPO, "tools", "build.py"), "--check"],
                              capture_output=True, text=True)

@@ -13,8 +13,8 @@ Only the latest release is supported.
 
 - The scripts under `skills/maskkeep/scripts/` use only the Python standard library.
 - They make no network calls, start no processes and run no dynamic code (`eval`, `exec`, `subprocess`).
-  `tests/test_quality.py` fails the build if that changes.
-- They write files only to paths you pass on the command line.
+  `tests/test_quality.py` checks known import and call patterns in the source.
+- They write requested output files using temporary files in the destination directories.
 - The optional hook wrapper `skills/maskkeep/hooks/claude_pretooluse.py` is separate: it starts the guard script as a child process. It is not one of the scripts above, and `tests/test_quality.py` exempts it on purpose.
 - A skill is instructions plus scripts that your agent follows. Read `SKILL.md` before installing any skill, ours included.
 

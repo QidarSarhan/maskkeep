@@ -5,9 +5,12 @@ import datetime
 import json
 import os
 import re
+import stat
 import sys
+import tempfile
 
 MAX_INPUT_BYTES = 5 * 1024 * 1024
+MAX_MAPPING_BYTES = 32 * 1024 * 1024
 ID_KEYWORDS = ('national id', 'nid', 'iqama', 'id number', 'identity', 'passport',
                'رقم قومي', 'الرقم القومي', 'هوية', 'الهوية', 'إقامة', 'اقامة', 'بطاقة', 'جواز', 'رقم الهوية')
 PHONE_KEYWORDS = ('phone', 'mobile', 'tel', 'whatsapp', 'هاتف', 'موبايل', 'جوال', 'تليفون', 'واتساب')
@@ -260,22 +263,89 @@ def reconfigure_streams():
             stream.reconfigure(encoding='utf-8', errors='backslashreplace')
 
 
+def bounded_read(handle, limit, label):
+    data = handle.read(limit + 1)
+    if len(data) > limit:
+        raise UsageError('{} exceeds {} bytes'.format(label, limit))
+    return data
+
+
+def read_file(path, limit, label, allow_local_link=False):
+    parent, name = os.path.split(path)
+    parent = os.path.realpath(parent or os.curdir)
+    path = os.path.join(parent, name)
+    resolved = os.path.realpath(path)
+    if not allow_local_link and os.path.normcase(resolved) != os.path.normcase(path):
+        raise UsageError(label + ' must not be a symlink')
+    try:
+        within_parent = os.path.commonpath((parent, resolved))
+    except ValueError:
+        within_parent = ''
+    if os.path.normcase(within_parent) != os.path.normcase(parent):
+        raise UsageError(label + ' symlink resolves outside its directory')
+    expected = os.lstat(resolved)
+    if not stat.S_ISREG(expected.st_mode):
+        raise UsageError(label + ' must be a regular file')
+    flags = (os.O_RDONLY | getattr(os, 'O_BINARY', 0)
+             | getattr(os, 'O_NONBLOCK', 0) | getattr(os, 'O_NOFOLLOW', 0))
+    descriptor = os.open(resolved, flags)
+    with os.fdopen(descriptor, 'rb') as handle:
+        opened = os.fstat(handle.fileno())
+        if not stat.S_ISREG(opened.st_mode) or not os.path.samestat(expected, opened):
+            raise UsageError(label + ' changed while opening')
+        data = bounded_read(handle, limit, label)
+        finished = os.fstat(handle.fileno())
+        if (opened.st_size, opened.st_mtime_ns, opened.st_ctime_ns) != (
+                finished.st_size, finished.st_mtime_ns, finished.st_ctime_ns):
+            raise UsageError(label + ' changed while reading')
+        return data
+
+
 def read_input(path):
     if path == '-':
-        data = sys.stdin.buffer.read(MAX_INPUT_BYTES + 1)
+        data = bounded_read(sys.stdin.buffer, MAX_INPUT_BYTES, 'input (MAX_INPUT_BYTES)')
     else:
-        with open(path, 'rb') as handle:
-            data = handle.read(MAX_INPUT_BYTES + 1)
-    if len(data) > MAX_INPUT_BYTES:
-        raise UsageError('input exceeds MAX_INPUT_BYTES ({} bytes)'.format(MAX_INPUT_BYTES))
+        data = read_file(path, MAX_INPUT_BYTES, 'input (MAX_INPUT_BYTES)', allow_local_link=True)
     return data.decode('utf-8', errors='replace')
+
+
+def writable_path(path, force):
+    parent, name = os.path.split(path)
+    path = os.path.join(os.path.realpath(parent or os.curdir), name)
+    try:
+        existing = os.lstat(path)
+    except FileNotFoundError:
+        return path
+    if not stat.S_ISREG(existing.st_mode):
+        raise UsageError('destination must be a regular file and must not be a symlink')
+    if not force:
+        raise UsageError('destination already exists; use --force')
+    return path
+
+
+def atomic_write(path, data, force):
+    path = writable_path(path, force)
+    descriptor, temporary = tempfile.mkstemp(prefix='.maskkeep-', dir=os.path.dirname(path))
+    try:
+        with os.fdopen(descriptor, 'wb') as handle:
+            handle.write(data)
+        if force:
+            writable_path(path, force=True)
+            os.replace(temporary, path)
+        else:
+            # Publish exclusively so a concurrent writer cannot be overwritten.
+            os.link(temporary, path)
+    finally:
+        try:
+            os.unlink(temporary)
+        except FileNotFoundError:
+            pass
 
 
 def write_output(path, text, force):
     data = text.encode('utf-8')
     if path:
-        with open(path, 'wb' if force else 'xb') as handle:
-            handle.write(data)
+        atomic_write(path, data, force)
     else:
         sys.stdout.flush()
         sys.stdout.buffer.write(data)
@@ -334,8 +404,8 @@ def run(argv=None):
             raise UsageError('output must differ from mapping and input')
         if os.name == 'nt':
             print('map file permissions are not enforced on Windows; keep it in a private folder', file=sys.stderr)
-        with open(args.mapping, 'rb') as handle:
-            mapping = json.loads(handle.read().decode('utf-8'))
+        data = read_file(args.mapping, MAX_MAPPING_BYTES, 'mapping')
+        mapping = json.loads(data.decode('utf-8'))
         if not isinstance(mapping, dict) or type(mapping.get('version')) is not int or mapping['version'] != 1 or mapping.get('tool') != 'maskkeep':
             raise UsageError('unsupported mapping version or tool')
         tokens = mapping.get('tokens')
@@ -377,18 +447,17 @@ def run(argv=None):
             raise UsageError('input contains existing tokens; restoring would be ambiguous (use --force to override)')
     masked, tokens, summary = mask_text(text, findings, args.min_confidence)
     summary['reversible'] = bool(args.mapping)
-    if args.output and os.path.exists(args.output) and not args.force:
-        raise UsageError('output already exists; use --force')
+    if same_path(args.output, args.input):
+        raise UsageError('output must differ from input')
+    if args.output:
+        writable_path(args.output, args.force)
     if args.mapping:
-        flags = os.O_WRONLY | os.O_CREAT | (os.O_TRUNC if args.force else os.O_EXCL)
-        flags |= getattr(os, 'O_NOFOLLOW', 0)
         if os.name == 'nt':
             print('map file permissions are not enforced on Windows; keep it in a private folder', file=sys.stderr)
-        descriptor = os.open(args.mapping, flags, 0o600)
-        with os.fdopen(descriptor, 'wb') as handle:
-            if os.name != 'nt':
-                os.chmod(args.mapping, 0o600)
-            handle.write(json.dumps(dict(version=1, tool='maskkeep', tokens=tokens), ensure_ascii=False).encode('utf-8'))
+        data = json.dumps(dict(version=1, tool='maskkeep', tokens=tokens), ensure_ascii=False).encode('utf-8')
+        if len(data) > MAX_MAPPING_BYTES:
+            raise UsageError('mapping exceeds {} bytes'.format(MAX_MAPPING_BYTES))
+        atomic_write(args.mapping, data, args.force)
     write_output(args.output, masked, args.force)
     stream = sys.stdout if args.output else sys.stderr
     if args.format == 'json':

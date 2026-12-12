@@ -34,8 +34,22 @@ class HookWrapperTests(unittest.TestCase):
         code, stderr, run = self.invoke(self.payload(path))
         self.assertEqual((code, stderr), (0, ''))
         self.assertEqual(run.call_args[0][0],
-                         [sys.executable, '-I', str(hook.GUARD), 'guard', path])
+                         [sys.executable, '-I', str(hook.GUARD), 'guard', '--', path])
         self.assertNotIn('shell', run.call_args[1])
+
+    def test_guard_timeout_blocks(self):
+        error = subprocess.TimeoutExpired(['private'], hook.GUARD_TIMEOUT_SECONDS)
+        status, stderr, run = self.invoke(self.payload(), error=error)
+        self.assertEqual(status, 2)
+        self.assertIn('timed out', stderr)
+        self.assertEqual(run.call_args.kwargs['timeout'], 10)
+        self.assertEqual(run.call_args.kwargs['stdin'], subprocess.DEVNULL)
+
+    def test_oversized_payload_blocks_without_running_guard(self):
+        status, stderr, run = self.invoke(self.payload('x' * hook.MAX_PAYLOAD_CHARS))
+        self.assertEqual(status, 2)
+        self.assertIn('payload exceeds', stderr)
+        run.assert_not_called()
 
     def test_findings_block(self):
         code, stderr, _ = self.invoke(self.payload(), 1)
@@ -56,7 +70,7 @@ class HookWrapperTests(unittest.TestCase):
         for payload in ('{', 'null', '[]', '{}',
                         json.dumps({'tool_name': 'Bash', 'tool_input': {'file_path': 'private'}}),
                         json.dumps({'tool_name': 'Read', 'tool_input': []}),
-                        self.payload(''), self.payload(42), self.payload('a\x00b')):
+                        self.payload(''), self.payload('-'), self.payload(42), self.payload('a\x00b')):
             with self.subTest(payload=payload):
                 code, stderr, run = self.invoke(payload)
                 self.assertEqual(code, 2)

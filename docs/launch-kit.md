@@ -1,6 +1,6 @@
 # Launch kit (generated)
 
-Use after the repository is public. Replace `QidarSarhan/maskkeep` with the real repository first. Every number below comes from `product.json`.
+Public repository: `QidarSarhan/maskkeep`. Every number below comes from `product.json`.
 
 ## One-line tagline
 

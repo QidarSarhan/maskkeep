@@ -524,6 +524,125 @@ class RoundThreeTests(unittest.TestCase):
         self.assertIn('Both `scan --fail-on-find` and `guard` exit 1', skill)
 
 
+class AuditFileSafetyTests(unittest.TestCase):
+    def test_mapping_limit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source, mapping = root / 'input', root / 'map'
+            source.write_bytes(b'ordinary text')
+            mapping.write_bytes(b'invalid JSON')
+            with mock.patch.object(mv, 'MAX_MAPPING_BYTES', 8), mock.patch.object(mv.sys, 'stderr', io.StringIO()) as stderr:
+                self.assertEqual(mv.main(['unmask', str(source), '--map', str(mapping)]), 2)
+            self.assertIn('mapping exceeds 8 bytes', stderr.getvalue())
+
+    def make_symlink(self, link, target):
+        try:
+            link.symlink_to(target)
+        except (OSError, NotImplementedError):
+            self.skipTest('symlinks unsupported')
+
+    def test_input_changed_in_place_while_reading(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / 'input'
+            source.write_bytes(b'old')
+            bounded_read = mv.bounded_read
+
+            def read_and_modify(handle, limit, label):
+                data = bounded_read(handle, limit, label)
+                with source.open('ab') as writer:
+                    writer.write(b' appended')
+                return data
+
+            with mock.patch.object(mv, 'bounded_read', side_effect=read_and_modify):
+                with self.assertRaisesRegex(mv.UsageError, 'changed while reading'):
+                    mv.read_input(str(source))
+
+    def test_input_link_boundary(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            inputs = root / 'inputs'
+            inputs.mkdir()
+            local, outside = inputs / 'local', root / 'outside'
+            for path in (local, outside):
+                path.write_bytes(b'ordinary text')
+            self.make_symlink(inputs / 'local-link', local)
+            self.make_symlink(inputs / 'outside-link', outside)
+            self.assertEqual(mv.read_input(str(inputs / 'local-link')), 'ordinary text')
+            with mock.patch.object(mv.sys, 'stderr', io.StringIO()) as stderr:
+                self.assertEqual(mv.main(['guard', str(inputs / 'outside-link')]), 2)
+            self.assertIn('outside its directory', stderr.getvalue())
+
+    @unittest.skipUnless(hasattr(os, 'mkfifo'), 'FIFO support required')
+    def test_guard_refuses_fifo(self):
+        with tempfile.TemporaryDirectory() as directory:
+            fifo = Path(directory) / 'input'
+            os.mkfifo(fifo)
+            result = subprocess.run([sys.executable, '-I', str(SCRIPT), 'guard', str(fifo)],
+                                    capture_output=True, timeout=5)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn(b'must be a regular file', result.stderr)
+
+    def test_force_refuses_output_symlink_before_writing_map(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source, target, output, mapping = (root / name for name in
+                                                ('input', 'target', 'output', 'map'))
+            source.write_bytes(b'ordinary text')
+            target.write_bytes(b'original')
+            self.make_symlink(output, target)
+            result = subprocess.run([sys.executable, '-I', str(SCRIPT), 'mask', str(source),
+                                     '-o', str(output), '--map', str(mapping), '--force'],
+                                    capture_output=True, timeout=5)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn(b'must not be a symlink', result.stderr)
+            self.assertTrue(output.is_symlink())
+            self.assertEqual(target.read_bytes(), b'original')
+            self.assertFalse(mapping.exists())
+
+    def test_failed_replace_preserves_old_output_and_cleans_temp_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / 'output'
+            output.write_bytes(b'old')
+
+            def fail_replace(source, destination):
+                self.assertEqual(Path(source).read_bytes(), b'new')
+                self.assertEqual(Path(destination).read_bytes(), b'old')
+                raise OSError('replace failed')
+
+            with mock.patch.object(mv.os, 'replace', side_effect=fail_replace):
+                with self.assertRaises(OSError):
+                    mv.atomic_write(str(output), b'new', force=True)
+            self.assertEqual(list(root.iterdir()), [output])
+            self.assertEqual(output.read_bytes(), b'old')
+
+    def test_force_preserves_other_names_for_old_inode(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output, alias = root / 'output', root / 'alias'
+            output.write_bytes(b'old')
+            os.link(output, alias)
+            mv.atomic_write(str(output), b'new', force=True)
+            self.assertEqual(output.read_bytes(), b'new')
+            self.assertEqual(alias.read_bytes(), b'old')
+
+    def test_exclusive_publish_preserves_concurrent_writer(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / 'output'
+            link = os.link
+
+            def publish_after_competitor(source, destination):
+                Path(destination).write_bytes(b'competitor')
+                link(source, destination)
+
+            with mock.patch.object(mv.os, 'link', side_effect=publish_after_competitor):
+                with self.assertRaises(FileExistsError):
+                    mv.atomic_write(str(output), b'new', force=False)
+            self.assertEqual(list(root.iterdir()), [output])
+            self.assertEqual(output.read_bytes(), b'competitor')
+
+
 class EngineGapTests(unittest.TestCase):
     def test_engine_pem_repeated_delimiter_bound(self):
         class SearchBudgetText(str):

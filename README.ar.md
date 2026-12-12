@@ -117,7 +117,7 @@ python3 -I skills/maskkeep/scripts/maskkeep.py mask examples/sample-input.txt
 
 ### Agent Plugins 1.0 layout
 
-تتبع الحزمة بنية Agent Plugins 1.0.0، مع ملف `plugin.json` في الجذر ومهارة تُكتشف تلقائيًا في `skills/maskkeep/SKILL.md`. لا تتضمن خوادم MCP أو ملف `mcp.json`. يبقى ملف بيان Claude Code في `.claude-plugin/plugin.json`.
+تتبع الحزمة بنية Agent Plugins 1.0.0، مع ملف `plugin.json` في الجذر وملف المهارة في `skills/maskkeep/SKILL.md`. لا تتضمن خوادم MCP أو ملف `mcp.json`. يبقى ملف بيان Claude Code في `.claude-plugin/plugin.json`.
 
 <!-- install:end -->
 

@@ -115,7 +115,7 @@ Bundles (`maskkeep-skill.zip`, `maskkeep-claude-plugin.zip`, `maskkeep-gemini-ex
 
 ### Agent Plugins 1.0 layout
 
-The package follows the [Agent Plugins 1.0.0](https://agent-plugins.org) layout: root `plugin.json` and an auto-discovered skill at `skills/maskkeep/SKILL.md`. It ships no MCP servers or `mcp.json`. Claude Code keeps its separate `.claude-plugin/plugin.json`.
+The package follows the [Agent Plugins 1.0.0](https://agent-plugins.org) layout: root `plugin.json` and a skill at `skills/maskkeep/SKILL.md`. It ships no MCP servers or `mcp.json`. Claude Code keeps its separate `.claude-plugin/plugin.json`.
 
 <!-- install:end -->
 
