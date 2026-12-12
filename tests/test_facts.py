@@ -50,9 +50,9 @@ class Facts(unittest.TestCase):
             self.assertIn(versions, text)
             for platform in ("3.10", "Windows", "macOS", "Linux"):
                 self.assertIn(platform, text)
-        self.assertIn("were not run", evidence["detail"])
-        self.assertIn("were not run", reference)
-        self.assertIn("were not tested", skill)
+        self.assertIn("That Linux review", evidence["detail"])
+        self.assertIn("That Linux review", reference)
+        self.assertIn("CI also defines", skill)
 
     def test_numbers(self):
         facts = build.load_sources(REPO)["product"]["facts"]

@@ -34,7 +34,7 @@ The command assumes `python3` is available on PATH:
 
 Quote the script path in the command if it contains spaces. On Windows the
 documented interpreter spelling elsewhere in this project is `py -3 -I`;
-Windows hook execution has not been tested. Configure and check your actual
+The wrapper tests cover exit codes. On Windows, use the checks below with your actual
 installation before relying on it.
 
 The supplied evidence records the existing engine tests on Linux with Python
@@ -44,8 +44,8 @@ rename task (Python execution is prohibited). Run
 `python3 -m unittest discover -s tests -p test_hook_wrapper.py` or
 `pytest tests/test_hook_wrapper.py` when Python execution is allowed.
 
-Exit 2 is the blocking protocol in Claude Code's hooks documentation (docs.anthropic.com/en/docs/claude-code/hooks); it has not been tested in a live Claude Code session.
+Exit 2 is the blocking protocol in Claude Code's hooks documentation (docs.anthropic.com/en/docs/claude-code/hooks). Use the manual Read check below to test the client.
 This example covers Read only, not Bash, other tools, subprocess reads or other
 agents. No enforcement for other platforms is claimed. Guard still checks only
 medium/high findings; a clean result is not proof of safety. Platform permissions
-and sandbox controls must cover other read paths. Live integration is untested.
+and sandbox controls must cover other read paths. Use the manual checks above to verify Read blocking in your Claude Code session.

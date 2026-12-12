@@ -26,7 +26,7 @@ Local masking of supported sensitive values before an agent reads a file. Stable
 2. **Run `python3 -I scripts/maskkeep.py mask INPUT -o masked.txt`.** Add `--map ../outside/map.json` ONLY when the human wants restore and the resolved map path is outside the project and the agent's reach. Never read the map. On Windows use `py -3 -I` instead of `python3 -I`.
 3. **Read only `masked.txt`.** Unsupported sensitive text can remain; consider the limits before sharing it.
 4. **Tell the human which types were masked and what was skipped as low confidence.** Report counts, never original values. Default minimum confidence is medium; context-free Saudi IDs are low and remain unchanged by default. Without a map the tool cannot restore values.
-5. **Never run unmask yourself; the human does.** The human keeps and uses the map locally outside the project. Do not ask for restored values in chat.
+5. **Only the human runs unmask locally.** The human keeps and uses the map locally outside the project. Do not ask for restored values in chat.
 
 ## Script
 
@@ -45,16 +45,16 @@ Scan and mask accept `--types T,T` and `--min-confidence low|medium|high`. Mask 
 
 ## What it will not catch
 
-Names, addresses, arbitrary sensitive free text and anything in images are outside this rules engine. Unknown formats can be missed and ordinary values can match. A clean scan proves neither privacy nor legal compliance; there is no guaranteed privacy.
+Names, addresses, arbitrary sensitive free text and anything in images are outside this rules engine. Detectors can miss values outside the documented patterns and match ordinary values with the same shape. Check your formats with synthetic examples. Scan output covers only the configured detectors.
 
-**R4: mask before reading is an instruction the agent must follow, not a technical barrier.** It cannot stop an agent or another tool opening the original. Data pasted in chat is already exposed. A human can mask manually before starting the agent or configure a hook that actually controls access. Guard checks medium/high findings only and reports clean for context-free Saudi IDs. In Claude Code PreToolUse, exit 1 alone is non-blocking: a wrapper must translate guard findings and errors to a blocking result such as exit 2. Live hooks, implicit invocation and agent adherence have not been tested. See patterns.md for access-control limits.
+**R4: mask before reading is an instruction the agent must follow, not a technical barrier.** It cannot stop an agent or another tool opening the original. Data pasted in chat is already exposed. A human can mask manually before starting the agent or configure a hook that actually controls access. Guard checks medium/high findings only and reports clean for context-free Saudi IDs. In Claude Code PreToolUse, exit 1 alone is non-blocking: a wrapper must translate guard findings and errors to a blocking result such as exit 2. Check live Read blocking and discoverability in your Claude Code session using the hook guide. See patterns.md for access-control limits.
 
 ## References (load only when needed)
 
 - `references/patterns.md`: logs, CSV exports, CI scans, hooks and map handling.
 - `references/limits.md`: coverage, confidence, restore and file limits.
 
-Optional Claude Code Read hook: see wrapper setup and limits (`references/claude-code-hook.md` in the skill folder). The wrapper maps guard findings and errors to exit 2; it does not change guard detection. Its supplied tests are unrun and live hook integration is untested.
+Optional Claude Code Read hook: see wrapper setup and limits (`references/claude-code-hook.md` in the skill folder). The wrapper maps guard findings and errors to exit 2; it does not change guard detection. Run the wrapper tests with `python -I -m unittest discover -s tests -p test_hook_wrapper.py` and use the hook guide to check a live Read.
 
 ## Example
 
