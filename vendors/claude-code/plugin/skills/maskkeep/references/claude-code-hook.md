@@ -32,20 +32,30 @@ The command assumes `python3` is available on PATH:
 }
 ```
 
-Quote the script path in the command if it contains spaces. On Windows the
-documented interpreter spelling elsewhere in this project is `py -3 -I`;
-The wrapper tests cover exit codes. On Windows, use the checks below with your actual
-installation before relying on it.
+Quote the script path if it contains spaces. On Windows, use `py -3 -I` in
+place of `python3 -I`.
 
-The supplied evidence records the existing engine tests on Linux with Python
-3.8.20, 3.9.25, 3.11.18, 3.12.3 and 3.13.18 only. It proves no wrapper test or
-live Claude Code hook run. The new wrapper tests have not been executed in this
-rename task (Python execution is prohibited). Run
-`python3 -m unittest discover -s tests -p test_hook_wrapper.py` or
-`pytest tests/test_hook_wrapper.py` when Python execution is allowed.
+## What CI checks
 
-Exit 2 is the blocking protocol in Claude Code's hooks documentation (docs.anthropic.com/en/docs/claude-code/hooks). Use the manual Read check below to test the client.
+CI runs `python -I -W error -m unittest discover -s tests` and
+`python -I tools/build.py --check` on Linux, Windows and macOS. The suite
+includes the engine tests and `test_hook_wrapper.py`. The wrapper tests
+cover clean reads, findings, invalid and oversized input, timeouts and
+guard failures. They also run the wrapper with the real guard subprocess.
+CI does not exercise a live Claude Code hook session.
+
+To run just the wrapper tests from the repository root, use
+`python3 -I -W error -m unittest discover -s tests -p test_hook_wrapper.py`
+(on Windows, replace `python3` with `py -3`).
+
+## Check Read blocking in Claude Code
+
+After configuring the hook, ask Claude Code to read two disposable files
+with the Read tool. Use ordinary prose in one and `user@example.com` in the
+other. The first read should succeed. The second should be blocked with
+exit code 2, as described in the [Claude Code hooks documentation](https://docs.anthropic.com/en/docs/claude-code/hooks).
+
 This example covers Read only, not Bash, other tools, subprocess reads or other
 agents. No enforcement for other platforms is claimed. Guard still checks only
 medium/high findings; a clean result is not proof of safety. Platform permissions
-and sandbox controls must cover other read paths. Use the manual checks above to verify Read blocking in your Claude Code session.
+and sandbox controls must cover other read paths.
