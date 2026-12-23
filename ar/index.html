@@ -411,8 +411,9 @@ Email fictional.customer@example.com
 <bdi lang="ar" dir="rtl">هاتف</bdi> / mobile 010 0000 0000</span></code></pre>
 </div>
 <div class="shell">
-<p class="record-label"><span class="verify" aria-hidden="true"></span>الناتج المسجّل بعد الإخفاء <bdi lang="en" dir="ltr">docs/demo/maskkeep-output.txt</bdi></p>
-<pre dir="ltr" lang="en"><code><span class="command">$ python3 -I skills/maskkeep/scripts/maskkeep.py mask examples/sample-input.txt</span><span id="recorded-output"><span class="row" style="--i:0"># All values are fake or public documentation/test values.</span>
+<p class="record-label"><span class="verify" aria-hidden="true"></span>شغّل الأمر من المجلد الرئيسي للمستودع. الناتج المسجّل في <bdi lang="en" dir="ltr">docs/demo/maskkeep-output.txt</bdi></p>
+<pre dir="ltr" lang="en"><code><span class="command">python3 -I skills/maskkeep/scripts/maskkeep.py mask examples/sample-input.txt</span></code></pre>
+<pre dir="ltr" lang="en"><code><span id="recorded-output"><span class="row" style="--i:0"># All values are fake or public documentation/test values.</span>
 <span class="row" style="--i:1"><bdi lang="ar" dir="rtl">تذكرة دعم تجريبية</bdi> / Fictional support ticket</span>
 <span class="row" style="--i:2"><bdi lang="ar" dir="rtl">الرقم القومي</bdi> <span class="token">[REDACTED_EG_NID_01]</span></span>
 <span class="row" style="--i:3"><bdi lang="ar" dir="rtl">رقم الهوية</bdi> / iqama <span class="token">[REDACTED_SA_ID_01]</span></span>
@@ -431,7 +432,7 @@ Email fictional.customer@example.com
 <div class="cards"><article><h3>ابدأ بمسار الملف</h3><p>مرّر مسار الملف إلى MaskKeep قبل أن يفتح الوكيل النسخة الأصلية.</p></article><article><h3>أخفِ القيم ذات الصيغ المعروفة</h3><p>تطابق القواعد المحلية الصيغ المدعومة، بما فيها الأرقام العربية الهندية، وتستبدل القيم المحددة برموز ثابتة خلال التشغيل.</p></article><article><h3>اقرأ النسخة بعد الإخفاء</h3><p>أعطِ الوكيل النسخة الناتجة واذكر أنواع القيم المخفاة وعدد المطابقات المتروكة لانخفاض الثقة.</p></article></div>
 </section>
 <section id="agents"><h2>إعدادات الوكلاء المدعومة</h2>
-<p class="sub">يوثّق README فحص هذه الإعدادات محليًا بالرجوع إلى وثائق المورّدين. لم يُتحقَّق بعد من التثبيت الفعلي من سجلات الحزم.</p>
+<p class="sub">تتحقّق عملية البناء من بنية ملفات الإعداد لهذه الأدوات. لم يُتحقَّق بعد من التثبيت الفعلي من سجلات الحزم.</p>
 <div class="tags"><span dir="ltr">Claude Code</span><span dir="ltr">Codex</span><span dir="ltr">Gemini CLI</span><span dir="ltr">OpenCode</span><span dir="ltr">GitHub Copilot</span><span dir="ltr">skills CLI</span></div>
 <p class="sub">يشرح README أيضًا إعدادات لم تُختبر لـ Claude.ai وChatGPT وGemini على الويب والتطبيق وGoogle Antigravity.</p>
 </section>
@@ -456,11 +457,11 @@ select(tabs[0]);
 for(const [i,tab] of tabs.entries()){tab.addEventListener('click',()=>select(tab));tab.addEventListener('keydown',event=>{const step=document.dir==='rtl'?-1:1;const next={ArrowRight:i+step,ArrowLeft:i-step,Home:0,End:tabs.length-1}[event.key];if(next===undefined)return;event.preventDefault();select(tabs[(next+tabs.length)%tabs.length],true)})}</script>
 </section>
 <section id="evidence"><h2>الأدلة</h2>
-<div class="cards"><article><bdi class="label" lang="ar">موثَّق</bdi><h3>المثال المسجّل</h3><p>تعرض الطرفية ناتج تذكرة الدعم الوهمية كما هو محفوظ في ملف المثال ضمن المشروع.</p></article><article><bdi class="label" lang="ar">جزئي</bdi><h3>اختبارات المحرّك على Linux</h3><p>يوثّق README نجاح 36 اختبارًا للمحرّك على خمسة إصدارات من Python في Linux، واكتشاف 96 اختبارًا في تشغيل مخصّص لاكتشاف الاختبارات. لم تشمل الاختبارات المسجّلة Python 3.10 أو Windows أو macOS.</p></article><article><bdi class="label" lang="ar">غير متحقَّق منه</bdi><h3>التكامل الفعلي</h3><p>لم يُختبر التثبيت من السجل أو تشغيل الـ hook أو التزام الوكيل بالتعليمات في بيئة فعلية.</p></article></div>
+<div class="cards"><article><bdi class="label" lang="ar">موثَّق</bdi><h3>المثال المسجّل</h3><p>تعرض الطرفية ناتج تذكرة الدعم الوهمية كما هو محفوظ في ملف المثال ضمن المشروع.</p></article><article><bdi class="label" lang="ar">جزئي</bdi><h3>اختبارات المحرّك على Linux</h3><p>يوثّق سجلّ التغييرات نجاح 36 اختبارًا للمحرّك على خمسة إصدارات من Python في Linux، واكتشاف 96 اختبارًا في تشغيل مخصّص لاكتشاف الاختبارات. لم تشمل الاختبارات المسجّلة Python 3.10 أو Windows أو macOS.</p></article><article><bdi class="label" lang="ar">غير متحقَّق منه</bdi><h3>التكامل الفعلي</h3><p>لم يُختبر التثبيت من السجل أو تشغيل الـ hook أو التزام الوكيل بالتعليمات في بيئة فعلية.</p></article></div>
 </section>
 <section id="limits"><h2>نطاق التغطية وحدودها</h2>
 <p class="limit-note">خلو الفحص من المطابقات لا يضمن الخصوصية أو الامتثال القانوني. لم تُقَس دقة الكشف (precision) ولا نسبة الحالات الحساسة التي يكتشفها (recall).</p>
-<details open><summary>الكشف والوصول والاستعادة</summary><ul><li>قد تفوّت القواعد صيغًا مجهولة أو تطابق قيمًا عادية. الأسماء والعناوين والنص الحر والصور وOCR خارج نطاق الدعم. استخدم تصديرًا نصيًا بترميز UTF-8 لملفات PDF والمستندات المكتبية.</li><li>يتجاوز الإعداد الافتراضي المطابقات منخفضة الثقة. يفحص Guard المطابقات المتوسطة والعالية، وقد لا يُبلغ عن أرقام هوية سعودية بلا سياق. تستند فحوص الهوية المصرية والسعودية إلى قواعد استدلالية.</li><li>يعتمد الإخفاء قبل القراءة على التزام الوكيل بالتعليمات. النص الملصق في المحادثة يكون مكشوفًا بالفعل. في Claude Code، رمز الخروج 1 من Guard عبر PreToolUse مباشرة لا يمنع القراءة. يحوّل الغلاف المرفق المطابقات والأخطاء إلى رمز الخروج 2، والتكامل الفعلي غير مختبَر.</li><li>يحتوي ملف الاستعادة الاختياري على القيم الأصلية بنص واضح. احتفظ به خارج المشروع وبعيدًا عن الوكيل، وتولَّ الاستعادة بنفسك محليًا. لا يمكن الاستعادة دون هذا الملف.</li><li>من أمثلة القيم التي قد تفوت الأداة إسناد كلمات المرور ورموز Bearer غير الشفافة ومفاتيح AWS السرية بلا بادئة. دعم Meeza وmada غير مؤكّد.</li></ul></details>
+<details open><summary>الكشف والوصول والاستعادة</summary><ul><li>قد تفوّت القواعد صيغًا مجهولة أو تطابق قيمًا عادية. الأسماء والعناوين والنص الحر والصور وOCR خارج نطاق الدعم. استخدم تصديرًا نصيًا بترميز UTF-8 لملفات PDF والمستندات المكتبية.</li><li>يتجاوز الإعداد الافتراضي المطابقات منخفضة الثقة. يفحص Guard المطابقات المتوسطة والعالية، وقد لا يُبلغ عن أرقام هوية سعودية بلا سياق. تستند فحوص الهوية المصرية والسعودية إلى قواعد استدلالية.</li><li>يعتمد الإخفاء قبل القراءة على التزام الوكيل بالتعليمات. النص الملصق في المحادثة يكون مكشوفًا بالفعل. في Claude Code، رمز الخروج 1 من Guard عبر PreToolUse مباشرة لا يمنع القراءة. يحوّل الغلاف المرفق المطابقات والأخطاء إلى رمز الخروج 2، والتكامل الفعلي غير مختبَر.</li><li>يحتوي ملف الاستعادة الاختياري على القيم الأصلية بنص واضح. احتفظ به خارج المشروع وبعيدًا عن الوكيل، وتولَّ الاستعادة بنفسك محليًا. لا يمكن الاستعادة دون هذا الملف.</li><li>من أمثلة القيم التي قد تفوت الأداة إسناد كلمات المرور ورموز Bearer غير الشفافة ومفاتيح AWS السرية بلا بادئة. لا يشمل الكشف عن البطاقات البادئات الخاصة بشبكتَي Meeza وmada.</li></ul></details>
 </section>
 
 <section id="community" aria-labelledby="community-heading">

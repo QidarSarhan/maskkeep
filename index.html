@@ -408,7 +408,7 @@ html[dir=rtl] .mk-progress{transform-origin:100% 50%}
 </div>
 <figure>
 <div class="shell">
-<p class="record-label">Sample input (English labels)</p>
+<p class="record-label">Sample input · Save as <bdi dir="ltr">ticket.txt</bdi> in the repository root.</p>
 <pre dir="ltr" lang="en"><code><span id="sample-input"># All values are fake or public documentation/test values.
 Sample support ticket
 Egyptian national ID 30001010100000
@@ -420,8 +420,9 @@ Email fictional.customer@example.com
 Mobile 010 0000 0000</span></code></pre>
 </div>
 <div class="shell">
-<p class="record-label"><span class="verify" aria-hidden="true"></span>Masked output (same command, English labels)</p>
-<pre dir="ltr" lang="en"><code><span class="command">$ python3 -I skills/maskkeep/scripts/maskkeep.py mask ticket.txt</span><span id="recorded-output"><span class="row" style="--i:0"># All values are fake or public documentation/test values.</span>
+<p class="record-label"><span class="verify" aria-hidden="true"></span>Masked output · Run from the repository root.</p>
+<pre dir="ltr" lang="en"><code><span class="command">python3 -I skills/maskkeep/scripts/maskkeep.py mask ticket.txt</span></code></pre>
+<pre dir="ltr" lang="en"><code><span id="recorded-output"><span class="row" style="--i:0"># All values are fake or public documentation/test values.</span>
 <span class="row" style="--i:1">Sample support ticket</span>
 <span class="row" style="--i:2">Egyptian national ID <span class="token">[REDACTED_EG_NID_01]</span></span>
 <span class="row" style="--i:3">Saudi iqama <span class="token">[REDACTED_SA_ID_01]</span></span>
@@ -440,7 +441,7 @@ Mobile 010 0000 0000</span></code></pre>
 <div class="cards"><article><h3>Start with a file path</h3><p>Pass the path to MaskKeep before the agent opens the original.</p></article><article><h3>Mask known formats</h3><p>Local rules match supported formats, including Arabic-Indic digits, and replace selected values with stable tokens within the run.</p></article><article><h3>Read the masked copy</h3><p>Give the agent that copy and report the masked types and skipped low-confidence matches.</p></article></div>
 </section>
 <section id="agents"><h2>Supported agent setups</h2>
-<p class="sub">The README records local checks against vendor documentation for these setups. Live registry installs remain unverified.</p>
+<p class="sub">The build checks the file layout for these tools. Live registry installs remain unverified.</p>
 <div class="tags"><span dir="ltr">Claude Code</span><span dir="ltr">Codex</span><span dir="ltr">Gemini CLI</span><span dir="ltr">OpenCode</span><span dir="ltr">GitHub Copilot</span><span dir="ltr">skills CLI</span></div>
 <p class="sub">The README also describes untested setups for Claude.ai, ChatGPT, Gemini web/app and Google Antigravity.</p>
 </section>
@@ -465,11 +466,11 @@ select(tabs[0]);
 for(const [i,tab] of tabs.entries()){tab.addEventListener('click',()=>select(tab));tab.addEventListener('keydown',event=>{const step=document.dir==='rtl'?-1:1;const next={ArrowRight:i+step,ArrowLeft:i-step,Home:0,End:tabs.length-1}[event.key];if(next===undefined)return;event.preventDefault();select(tabs[(next+tabs.length)%tabs.length],true)})}</script>
 </section>
 <section id="evidence"><h2>Evidence</h2>
-<div class="cards"><article><bdi class="label" lang="en">DOCUMENTED</bdi><h3>Recorded demo</h3><p>The terminal shows the output of the same command on a fictional ticket with English labels. The recorded demo saved in docs/demo/maskkeep-output.txt uses the Arabic-labelled ticket.</p></article><article><bdi class="label" lang="en">PARTIAL</bdi><h3>Engine tests on Linux</h3><p>The README records 36 passing engine tests across five Python versions on Linux and 96 tests in a discovery run. Python 3.10, Windows and macOS were outside the recorded run.</p></article><article><bdi class="label" lang="en">UNVERIFIED</bdi><h3>Live integrations</h3><p>Live registry installation, hook operation and agent adherence remain untested.</p></article></div>
+<div class="cards"><article><bdi class="label" lang="en">DOCUMENTED</bdi><h3>Recorded demo</h3><p>The terminal shows the output of the same command on a fictional ticket with English labels. The recorded demo saved in docs/demo/maskkeep-output.txt uses the Arabic-labelled ticket.</p></article><article><bdi class="label" lang="en">PARTIAL</bdi><h3>Engine tests on Linux</h3><p>The changelog records 36 passing engine tests across five Python versions on Linux and 96 tests in a discovery run. Python 3.10, Windows and macOS were outside the recorded run.</p></article><article><bdi class="label" lang="en">UNVERIFIED</bdi><h3>Live integrations</h3><p>Live registry installation, hook operation and agent adherence remain untested.</p></article></div>
 </section>
 <section id="limits"><h2>Coverage and limits</h2>
 <p class="limit-note">A clean scan gives no privacy or legal compliance guarantee. Precision and recall are unmeasured.</p>
-<details open><summary>Detection, access and restoration</summary><ul><li>Rules can miss unknown formats and flag ordinary values. Names, addresses, arbitrary free text, images and OCR are unsupported. Use a UTF-8 text export for a PDF or office document.</li><li>The default skips low-confidence matches. Guard checks medium and high confidence and can return clean for Saudi IDs without context. Egyptian and Saudi ID checks use heuristics.</li><li>Masking before reading relies on the agent following instructions. Text pasted into chat is already exposed. For Claude Code, a direct PreToolUse guard exit of 1 does not block a read. The supplied wrapper maps findings and errors to exit 2, with live integration untested.</li><li>An optional restore map contains plaintext originals. Keep it outside the project and away from agent access, and restore only as a human on your machine. Without a map there is no restoration.</li><li>Password assignments, opaque Bearer tokens and unprefixed AWS secret access keys are among the documented misses. Meeza and mada coverage is unverified.</li></ul></details>
+<details open><summary>Detection, access and restoration</summary><ul><li>Rules can miss unknown formats and flag ordinary values. Names, addresses, arbitrary free text, images and OCR are unsupported. Use a UTF-8 text export for a PDF or office document.</li><li>The default skips low-confidence matches. Guard checks medium and high confidence and can return clean for Saudi IDs without context. Egyptian and Saudi ID checks use heuristics.</li><li>Masking before reading relies on the agent following instructions. Text pasted into chat is already exposed. For Claude Code, a direct PreToolUse guard exit of 1 does not block a read. The supplied wrapper maps findings and errors to exit 2, with live integration untested.</li><li>An optional restore map contains plaintext originals. Keep it outside the project and away from agent access, and restore only as a human on your machine. Without a map there is no restoration.</li><li>Password assignments, opaque Bearer tokens and unprefixed AWS secret access keys are among the documented misses. The card detector does not cover prefixes specific to Meeza or mada.</li></ul></details>
 </section>
 
 <section id="community" aria-labelledby="community-heading">
