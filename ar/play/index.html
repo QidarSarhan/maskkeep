@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سباق الإخفاء · MaskKeep</title>
+<meta name="description" content="أخفِ القيم الحساسة في سجل تجريبي قبل أن تصل إلى النموذج.">
+<link rel="canonical" href="https://qidarsarhan.github.io/maskkeep/ar/play/">
+<meta property="og:title" content="سباق الإخفاء · MaskKeep">
+<meta property="og:description" content="أخفِ القيم الحساسة في سجل تجريبي قبل أن تصل إلى النموذج.">
+<meta property="og:image" content="https://qidarsarhan.github.io/maskkeep/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://qidarsarhan.github.io/maskkeep/og.png">
+<link rel="alternate" hreflang="en" href="https://qidarsarhan.github.io/maskkeep/play/">
+<link rel="alternate" hreflang="x-default" href="https://qidarsarhan.github.io/maskkeep/play/">
+<link rel="alternate" hreflang="ar" href="https://qidarsarhan.github.io/maskkeep/ar/play/">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="يستبدل MaskKeep رقم بطاقة تجريبيًا بالرمز [REDACTED_CARD_01] قبل إرساله إلى النموذج.">
+<link rel="icon" href="../../icon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script defer src="../../game.js"></script>
+</head>
+<body class="game">
+<header class="wide"><a href="../index.html"><span class="brand" dir="ltr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 36" fill="#35ff9b"><path d="M1 32 10 4h9l-9 28zm13 0 9-28h9l-9 28zm13 0 9-28h7l-9 28z"/></svg>MaskKeep</span></a><a class="language" href="../../play/index.html"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0m0 0h18m-9-9q-8 9 0 18 8-9 0-18"/></svg>English</a></header>
+<main class="arena">
+<h1>سباق الإخفاء</h1>
+<p>اضغط على القيم المضيئة قبل أن تتجاوز الخط. تنتهي الجولة بعد ثلاثة تسريبات.</p>
+<div class="hud"><span>النقاط <b dir="ltr" id="sc">0</b></span><span>المضاعف <b dir="ltr" id="cb">×1</b></span><span>الموجة <b dir="ltr" id="wv">1</b></span><span>التسريبات <b dir="ltr" id="hp">0/3</b></span></div>
+<canvas id="c" tabindex="0" aria-label="سجل متحرك. استخدم الأسهم للتصويب ومفتاح المسافة للإخفاء."></canvas>
+<div class="controls"><button class="primary" id="start"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7Z"/></svg><span>ابدأ</span></button><button id="stamp">إخفاء</button><button id="aim">إخفاء تلقائي</button><button id="pause">إيقاف</button></div>
+<p class="help">Enter للبدء · الأسهم للتصويب · المسافة للإخفاء · P للإيقاف</p><p id="live" class="sr" aria-live="polite"></p></main></body></html>
