@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1031" width="1280" height="1031" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1009" width="1280" height="1009" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
 <title id="t">MaskKeep at a glance</title>
 <desc id="d">Mask known sensitive value types before agents read them. Numbers: 1 standard-library script; 7 detector types; 0 runtime dependencies.</desc>
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
-<rect width="1280" height="1031" fill="#190c16"/>
+<rect width="1280" height="1009" fill="#190c16"/>
 <text x="60" y="84" font-size="52" font-weight="800" fill="#fff1fa" text-anchor="start">MaskKeep</text>
 <text x="60" y="126" font-size="24" font-weight="400" fill="#d6b9ce" text-anchor="start">Mask known sensitive value types before agents read them</text>
 <rect x="60" y="160" width="373" height="136" rx="12" fill="#251326" stroke="#251326" stroke-width="1.5"/>
@@ -62,10 +62,9 @@
 <text x="84" y="835" font-size="16" font-weight="400" fill="#d6b9ce" text-anchor="start">The optional restore map contains original values in plaintext and belongs outside the project and the agent's</text>
 <text x="84" y="857" font-size="16" font-weight="400" fill="#d6b9ce" text-anchor="start">reach.</text>
 <circle cx="68" cy="830" r="4" fill="#b77bff"/>
-<text x="84" y="885" font-size="16" font-weight="400" fill="#d6b9ce" text-anchor="start">The historical review covered five Python versions on Linux. For precision and recall on your data, compare scan</text>
-<text x="84" y="906" font-size="16" font-weight="400" fill="#d6b9ce" text-anchor="start">output against labeled synthetic fixtures.</text>
+<text x="84" y="885" font-size="16" font-weight="400" fill="#d6b9ce" text-anchor="start">To measure precision and recall on your file formats, compare scan output with labeled synthetic examples.</text>
 <circle cx="68" cy="880" r="4" fill="#b77bff"/>
-<text x="60" y="966" font-size="13" font-weight="400" fill="#d6b9ce" text-anchor="start">Works with: Cursor · Claude.ai · Claude Code · ChatGPT · OpenAI Codex · Gemini · Gemini</text>
-<text x="60" y="984" font-size="13" font-weight="400" fill="#d6b9ce" text-anchor="start">CLI · OpenCode · GitHub Copilot · skills CLI · Google Antigravity</text>
-<text x="60" y="1007" font-size="13" font-weight="600" fill="#fff1fa" text-anchor="start">Apache-2.0 · Python 3.8+ · standard library only</text>
+<text x="60" y="944" font-size="13" font-weight="400" fill="#d6b9ce" text-anchor="start">Works with: Cursor · Claude.ai · Claude Code · ChatGPT · OpenAI Codex · Gemini · Gemini</text>
+<text x="60" y="962" font-size="13" font-weight="400" fill="#d6b9ce" text-anchor="start">CLI · OpenCode · GitHub Copilot · skills CLI · Google Antigravity</text>
+<text x="60" y="985" font-size="13" font-weight="600" fill="#fff1fa" text-anchor="start">Apache-2.0 · Python 3.8+ · standard library only</text>
 </svg>

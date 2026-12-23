@@ -1,20 +1,20 @@
-# Launch kit (generated)
+# Example posts
 
-Public repository: `QidarSarhan/maskkeep`. Every number below comes from `product.json`.
+Public repository: `QidarSarhan/maskkeep`
 
-## One-line tagline
+## Short description
 
 Mask known sensitive value types before agents read them
 
-## Show HN or forum title (under 80 characters)
+## Forum title
 
 Show HN: MaskKeep - Mask known sensitive value types before agents read them
 
-## X / short post (under 280 characters)
+## Short post
 
 MaskKeep: Mask known sensitive value types before agents read them Open source, Apache-2.0. github.com/QidarSarhan/maskkeep
 
-## LinkedIn post (English)
+## English overview
 
 When an agent reads a support export or log containing sensitive values, those values enter its context before you can remove them.
 
@@ -26,7 +26,7 @@ Facts: 1 standard-library script; 7 detector types; 0 runtime dependencies. Apac
 
 github.com/QidarSarhan/maskkeep
 
-## منشور بالعربية
+## نبذة بالعربية
 
 إذا قرأ الوكيل سجلًا أو ملفًا مُصدَّرًا من تذاكر الدعم وفيه قيم حساسة، فستدخل هذه القيم في سياقه قبل أن تتمكن من إزالتها.
 
@@ -38,14 +38,12 @@ github.com/QidarSarhan/maskkeep
 
 github.com/QidarSarhan/maskkeep
 
-## Talking points
+## What you can check
 
 - **Regional formats included**: Egyptian and Saudi IDs, Middle East IBANs, Paymob keys and Arabic-Indic digits have explicit rules.
 - **Useful text stays readable**: Stable tokens replace matched values while surrounding text stays available for analysis.
 - **Limits stay visible**: Skipped low-confidence findings are counted, and restoring values is a step for the human, from an optional map kept outside agent access.
 
-## Rules for posting
+## Examples and limits
 
-- Show real output from the scripts, never invented screenshots.
-- Say what it does not do. The limits section of the README is part of the pitch.
-- No comparison claims against other projects unless you ran the comparison and can show it.
+[English](../README.md) · [العربية](../README.ar.md) · [Skill instructions](../skills/maskkeep/SKILL.md)

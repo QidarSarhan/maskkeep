@@ -45,14 +45,16 @@ class Facts(unittest.TestCase):
         evidence = build.load_sources(REPO)["product"]["evidence"]["reported_test_scope"]
         reference = _rd(os.path.join(REPO, evidence["sources"][0]))
         skill = _rd(os.path.join(REPO, "skills", "maskkeep", "SKILL.md"))
-        versions = "3.8, 3.9, 3.11, 3.12 and 3.13"
+        versions = "3.8, 3.10 and 3.13"
         for text in (evidence["detail"], reference, skill):
             self.assertIn(versions, text)
             for platform in ("3.10", "Windows", "macOS", "Linux"):
                 self.assertIn(platform, text)
-        self.assertIn("That Linux review", evidence["detail"])
-        self.assertIn("That Linux review", reference)
-        self.assertIn("CI also defines", skill)
+        workflow = _rd(os.path.join(REPO, evidence["sources"][1]))
+        self.assertIn('python: ["3.8", "3.10", "3.13"]', workflow)
+        self.assertIn("os: [ubuntu-latest, windows-latest]", workflow)
+        self.assertEqual(workflow.count("os: macos-latest"), 2)
+        self.assertIn("CI targets", skill)
 
     def test_numbers(self):
         facts = build.load_sources(REPO)["product"]["facts"]

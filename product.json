@@ -51,7 +51,7 @@
     "Rules miss names, addresses, free text, images, password assignments, opaque Bearer tokens, unprefixed AWS secret keys, some email/phone formats, and zero-width, tab, line-break or mixed group separators. The detector has no Meeza- or mada-specific prefix rules. Egyptian IDs have no public checksum; the heuristic 4-4-4-2 form can flag plausible ordinary 14-digit numbers and make guard block a file; Saudi Luhn is an unofficial heuristic. Low-confidence findings are skipped by default and values outside the documented patterns can pass through.",
     "Mask before reading is an instruction; chat data is already exposed. Guard checks medium/high findings only and reports clean for context-free Saudi IDs. The optional Claude Code Read hook wrapper maps findings/errors to exit 2; exit 1 alone does not block. Local wrapper tests target exit codes. Check live Read blocking with the hook guide.",
     "The optional restore map contains original values in plaintext and belongs outside the project and the agent's reach.",
-    "The historical review covered five Python versions on Linux. For precision and recall on your data, compare scan output against labeled synthetic fixtures."
+    "To measure precision and recall on your file formats, compare scan output with labeled synthetic examples."
   ],
   "evidence": {
     "input_contract": {
@@ -64,8 +64,8 @@
       ]
     },
     "reported_test_scope": {
-      "detail": "The limits reference reports tests ran on Linux with Python 3.8, 3.9, 3.11, 3.12 and 3.13. That Linux review covered the versions listed above. CI also defines jobs for Python 3.10, Windows and macOS.",
-      "sources": ["skills/maskkeep/references/limits.md"]
+      "detail": "CI targets Python 3.8, 3.10 and 3.13 on Linux and Windows, and 3.10 and 3.13 on macOS. Check the workflow run for your commit.",
+      "sources": ["skills/maskkeep/references/limits.md", ".github/workflows/ci.yml"]
     }
   },
   "story": {

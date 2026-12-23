@@ -14,17 +14,17 @@
 
 ![MaskKeep animated overview](docs/hero-animated.svg)
 
-## Problem, gap, solution, value
+## Mask sensitive data before sharing a file
 
-![Problem, gap, solution, value: MaskKeep](docs/story.svg)
+![Mask sensitive data before sharing a file: MaskKeep](docs/story.svg)
 
 **The problem.** When an agent reads a support export or log containing sensitive values, those values enter its context before you can remove them.
 
-**The gap.** Local masking libraries cover generic PII, but regional formats and the instruction to mask before reading need explicit attention.
+**Context.** Local masking libraries cover generic PII, but regional formats and the instruction to mask before reading need explicit attention.
 
-**The solution.** MaskKeep gives your agent 1 standard-library script with 7 detector types and 0 runtime dependencies to mask supported values before reading a local file.
+**How it works.** MaskKeep gives your agent 1 standard-library script with 7 detector types and 0 runtime dependencies to mask supported values before reading a local file.
 
-**The value:**
+**Results:**
 
 - **Regional formats included.** Egyptian and Saudi IDs, Middle East IBANs, Paymob keys and Arabic-Indic digits have explicit rules.
 - **Useful text stays readable.** Stable tokens replace matched values while surrounding text stays available for analysis.
@@ -52,7 +52,7 @@ Email [REDACTED_EMAIL_01]
 هاتف / mobile [REDACTED_PHONE_01]
 ```
 
-**Status** [v0.1.4](https://github.com/QidarSarhan/maskkeep/releases) is the latest tag in this checkout. See the [changelog](CHANGELOG.md).
+**Status** [v0.1.4](https://github.com/QidarSarhan/maskkeep/releases). See the [changelog](CHANGELOG.md).
 
 ## Verified
 
@@ -76,7 +76,7 @@ python3 -I skills/maskkeep/scripts/maskkeep.py mask examples/sample-input.txt
 
 Expect the masked ticket shown above, saved in [`docs/demo/maskkeep-output.txt`](docs/demo/maskkeep-output.txt), including `Paymob key [REDACTED_SECRET_01]` and `Email [REDACTED_EMAIL_01]`.
 
-## Launch status
+## Package details
 
 ### Identifiers
 
@@ -86,7 +86,7 @@ Expect the masked ticket shown above, saved in [`docs/demo/maskkeep-output.txt`]
 | Skill name (`product.json` name) | `maskkeep` |
 | Plugin id (`product.json` name) | `maskkeep` |
 
-## Honest comparison
+## Tool comparison
 
 Presidio supports custom regex recognizers; its standard text-analyzer installation requires at least one NLP engine. OpenAI Privacy Filter (April 2026) is a local model aimed mainly at English. Libraries such as llmveil and piimask offer local reversible masking for generic PII. MaskKeep has explicit rules for Egyptian national ID, Saudi ID/iqama, Paymob and other key formats, Arabic-Indic digits, and IBANs for 19 countries, plus an agent workflow. Generic IBAN validation is also available in Presidio, llmveil and piimask; Azure AI Language supports Saudi national IDs, and IDOL Eduction supports Egyptian and Saudi national IDs. MaskKeep does not detect names or addresses. Comparison based on public documentation reviewed on 2026-11-14. Tabayyan (PyPI tabayyan-privacy) and apii (PyPI apii) also target Saudi and GCC data: Tabayyan documents checksum-validated Saudi National ID, Iqama and Saudi IBAN detection, and apii documents reversible tokenization with a local proxy; both descriptions come from their public PyPI pages reviewed on 2026-11-27.
 
@@ -129,11 +129,11 @@ For a pre-read check use `python3 -I skills/maskkeep/scripts/maskkeep.py guard I
 
 Names, addresses, arbitrary sensitive free text and anything in images are unsupported. Detectors can miss values outside the documented patterns and match ordinary values with the same shape. Check your formats with synthetic examples. A clean scan provides no privacy guarantee or legal compliance certification. See [limits](skills/maskkeep/references/limits.md) and [patterns](skills/maskkeep/references/patterns.md).
 
-Mask before reading is an instruction the agent must follow, not a technical barrier (R4). Data pasted in chat is already exposed. A human can mask manually before starting the agent or configure a hook with actual access controls. Do not wire guard directly into a Claude Code PreToolUse hook: exit 1 alone is non-blocking. The supplied wrapper must translate findings and errors to a blocking result (for example exit 2). Platform permissions and sandbox controls must cover other read paths. Use the hook guide to check whether Claude Code blocks Read.
+Mask before reading is an instruction the agent must follow, not a technical barrier. Data pasted in chat is already exposed. A human can mask manually before starting the agent or configure a hook with actual access controls. Do not wire guard directly into a Claude Code PreToolUse hook: exit 1 alone is non-blocking. The supplied wrapper must translate findings and errors to a blocking result (for example exit 2). Platform permissions and sandbox controls must cover other read paths. Use the hook guide to check whether Claude Code blocks Read.
 
-## Where it is going
+## Test detection and access controls
 
-The 2026-11-14 review recorded 36 engine tests passing on Linux with Python 3.8, 3.9, 3.11, 3.12 and 3.13. To measure precision and recall, compare scan results with a labeled synthetic corpus.
+Run `python -I -W error -m unittest discover -s tests` from the repository root. To measure precision and recall, compare scan results with a labeled synthetic corpus.
 
 The optional Claude Code wrapper maps findings and errors to exit 2 and clean results to exit 0. Run `python -I -m unittest discover -s tests -p test_hook_wrapper.py` for wrapper behavior. Follow the [hook guide](skills/maskkeep/references/claude-code-hook.md) to test Read with a synthetic fixture.
 

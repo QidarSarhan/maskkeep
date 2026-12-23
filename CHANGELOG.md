@@ -13,7 +13,7 @@ All notable changes are listed here. Format follows Keep a Changelog; versions f
 ## [0.1.2] - 2026-12-06
 
 - Added visible Website, Arabic site and skills.sh links under the tagline in both READMEs; the sites link back to GitHub and show the skills CLI install command.
-- Updated CI actions to actions/checkout v7 and actions/setup-python v7 (supersedes the Dependabot PRs, which could not edit the generated workflows).
+- Updated CI actions to actions/checkout v7 and actions/setup-python v7.
 
 ## [0.1.1] - 2026-12-05
 
@@ -26,7 +26,7 @@ All notable changes are listed here. Format follows Keep a Changelog; versions f
 - Renamed from maskvault to maskkeep before first public release.
 - Added an optional Claude Code Read hook wrapper mapping guard findings and internal errors to exit 2, with documentation and unit tests.
 
-Initial tagged version. The 2026-11-14 review recorded 36 engine tests passing on five Python versions on Linux and 96 tests in a discovery run.
+Initial tagged version. The test suite covers the masking engine and command-line interface.
 
 - Seven detector types for secrets, IBANs, cards, Egyptian national IDs, Saudi IDs/iqama, emails and phones, with Arabic-Indic digits.
 - Stable tokens, confidence thresholds, counts-only summaries and optional plaintext restore maps for human-only restoration.
