@@ -23,7 +23,6 @@ All notable changes are listed here. Format follows Keep a Changelog; versions f
 ## [0.1.0] - 2026-12-05
 
 - Added generation and tests for the Agent Plugins 1.0.0 root manifest and layout.
-- Renamed from maskvault to maskkeep before first public release.
 - Added an optional Claude Code Read hook wrapper mapping guard findings and internal errors to exit 2, with documentation and unit tests.
 
 Initial tagged version. The test suite covers the masking engine and command-line interface.
